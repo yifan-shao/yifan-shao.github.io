@@ -3,71 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yifan Shao — Purples</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<style>
-body{margin:0}
-a{color:#0a0a0a}a:hover{color:#555}
-</style>
+<title>Purples · Yifan Shao</title>
+<meta name="description" content="Yifan Shao: human-robot interaction researcher at Kyoto University, formerly a theatre director.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
 </head>
-<body>
-<template id="dc">
-<div style="min-height: 100vh; box-sizing: border-box; background: #F4F4F4; color: #0a0a0a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
-<header style="display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; align-items: baseline; padding: 30px 6vw 0">
-<a href="./" style="text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.03em; padding: 4px 0">Yifan Shao</a>
-<nav style="display: flex; flex-wrap: wrap; gap: 4px 36px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">
-<a href="research.html" style="text-decoration: none; padding: 12px 0">Research</a>
-<a href="systems.html" style="text-decoration: none; padding: 12px 0">Systems</a>
-<a href="theatre.html" style="text-decoration: none; padding: 12px 0">Theatre</a>
-<a href="about.html" style="text-decoration: none; padding: 12px 0">About</a>
-</nav>
+<body data-page="purples">
+<div id="shell">
+<header>
+<a class="brand" href="./">Yifan Shao</a>
+<nav aria-label="Sections"><a href="research.html" data-sec="research">Research</a><a href="systems.html" data-sec="systems">Systems</a><a href="theatre.html" data-sec="theatre">Theatre</a><a href="about.html" data-sec="about">About</a></nav>
+<button id="tt" class="tt" type="button" aria-label="Play or pause music" aria-pressed="false" style="--tt-ar:163/126;--tt-dl:9.16%;--tt-dt:11.95%;--tt-dw:59.40%;--tt-ll:85.42%;--tt-lt:71.32%"><img class="tt-deck" src="assets/deck.png" alt=""><span class="tt-disc" aria-hidden="true"><img class="tt-cover" alt=""><span class="tt-ring"></span></span><span class="tt-led" aria-hidden="true"></span></button>
 </header>
-<main style="width: 100%; max-width: 1080px; box-sizing: border-box; margin: 0 auto; padding: 56px 6vw 24px; display: flex; flex-direction: column; gap: 44px; flex: 1">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 14px; color: #3d3d3d">Theatre, game, text, social media · 2021–2022 · Beijing and Hangzhou</p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.06; letter-spacing: -0.02em">Purples</h1>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">Co-creator and rule designer. One of three members of the group, with Bolun Shen and Fa He.</p>
+<main id="view" data-page="purples" data-sec="theatre">
+<div class="page">
+<div class="lead">
+<p class="kicker"><a href="theatre.html">&larr; Theatre</a> &middot; Participatory art: theatre, game, text, social media &middot; 2021&ndash;2022 &middot; Beijing and Hangzhou</p>
+<h1>Purples</h1>
+<p class="intro">Co-creator and rule designer. One of three members of the group, with Bolun Shen and Fa He.</p>
 </div>
-<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
-<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
-<img src="assets/b0dee1fc425a.jpg" alt="Photographs from Purples sessions" style="display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)">
+<div class="sec">
+<div class="fr "><div class="fr-in" style="--ar:16/9"><video src="assets/purples.mp4" poster="assets/purples-poster.jpg" controls playsinline preload="none" aria-label="Purples: documentation video"></video></div></div>
+<p class="meta">Documentation, 2 minutes.</p>
+</div>
+<div class="split">
+<div class="prose">
+<p>Purples was a long-term collective project about politics, theatre, games and media. We built fictional situations in which players follow a set of rules and either vote on dilemmas or work together to get out of an oppressive situation.</p>
+<p>The rules drew on voting systems, debates, mock trials, media oversight, archives, law amendments, political visual design and propaganda writing. The aim was a space where free speech and action are possible.</p>
+<p>It happened across P4 Theatre, 24KiCK, Space for Heart and 510 Space in Beijing.</p>
+</div>
+<dl class="facts"><dt>Years</dt><dd>2021&ndash;2022</dd><dt>Role</dt><dd>Co-creator and rule designer</dd><dt>Group</dt><dd>Bolun Shen, Fa He, Yifan Shao</dd><dt>Places</dt><dd>P4 Theatre, 24KiCK, Space for Heart and 510 Space, Beijing; BY ART MATTERS, Hangzhou</dd></dl>
+</div>
+<div class="grid two">
+<div class="card"><div class="fr sm"><div class="fr-in" style="--ar:16/9"><img src="assets/purples-photos.jpg" alt="Photographs from Purples sessions: players voting and debating" loading="lazy"></div></div></div>
+<div class="card"><div class="fr sm"><div class="fr-in" style="--ar:16/9"><img src="assets/purples-graphics.jpg" alt="Graphic design made for Purples: posters and ballots" loading="lazy"></div></div></div>
+</div>
+<div class="sec">
+<h2>12 Frames</h2>
+<p class="meta">12-hour performance work &middot; 2022 &middot; OōEli, Hangzhou &middot; Writer and director</p>
+<div class="prose"><p>In April 2022 Purples was invited to an art residency at BY ART MATTERS in Hangzhou. There I wrote and directed &ldquo;12 Frames&rdquo;, a 12-hour theatre work derived from the project.</p></div>
+<div class="grid">
+<div class="card"><div class="fr sm"><div class="fr-in" style="--ar:3/4"><img src="assets/perf-dancer.jpg" alt="12 Frames: a performer in the gallery space" loading="lazy"></div></div></div>
+<div class="card"><div class="fr sm"><div class="fr-in" style="--ar:4/3"><img src="assets/perf-ladder.jpg" alt="12 Frames: performers with a ladder" loading="lazy"></div></div></div>
+<div class="card"><div class="fr sm"><div class="fr-in" style="--ar:4/3"><img src="assets/perf-orange.jpg" alt="12 Frames: a scene lit in orange" loading="lazy"></div></div></div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 680px">Purples was a long-term collective project about politics, theatre, games and media. We built fictional situations in which players follow a set of rules and either vote on dilemmas or work together to get out of an oppressive situation.</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 680px">The rules drew on voting systems, debates, mock trials, media oversight, archives, law amendments, political visual design and propaganda writing. The aim was a space where free speech and action are possible.</p>
-<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
-<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
-<img src="assets/f8c705c507bd.jpg" alt="Purples rule sheets, ballots, posters and emblems" style="display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)">
-</div>
-</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">It happened across P4 Theatre, 24KiCK, Space for Heart and 510 Space in Beijing.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em">12 Frames</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">12-hour performance work · 2022 · OōEli, Hangzhou · Writer and director</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 680px">In April 2022 Purples was invited to an art residency at BY ART MATTERS in Hangzhou. There I wrote and directed “12 Frames”, a 12-hour theatre work derived from the project. [ONE SENTENCE, YOUR CALL: your old site says the performance was cancelled by the government while it was running.]</p>
-<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
-<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px"><img src="assets/a45ac0f762df.jpg" alt="Performance in front of a painted canvas" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)"><img src="assets/553b79b5ad47.jpg" alt="A performer in black by a window" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)"><img src="assets/9d0bd1f8ebd2.jpg" alt="A performer seated on a ladder at night" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)"></div>
-</div>
-</div>
+<a class="more" href="theatre.html">&larr; All theatre works</a>
 </div>
 </main>
-<footer style="display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; padding: 56px 6vw 32px; font-size: 14px; color: #3d3d3d">
-<span>Yifan Shao · Kyoto and Osaka</span>
-<a href="mailto:shaoyiifan@gmail.com" style="padding: 12px 0; margin: -12px 0">shaoyiifan@gmail.com</a>
-</footer>
+<footer><span>Yifan Shao &middot; Kyoto and Osaka</span><a href="mailto:shaoyiifan@gmail.com">shaoyiifan@gmail.com</a></footer>
 </div>
-</template>
+<script src="music.js"></script>
 <script src="dc.js"></script>
-<script>
-class Component extends DCLogic {
-renderVals() {
-return { felt: this.props.felt ?? '#1d1d1d' };
-}
-}
-DC.mount(Component, {"felt": "#1d1d1d"});
-</script>
+<script src="home.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -3,131 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yifan Shao — Systems</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<style>
-body{margin:0}
-a{color:#0a0a0a}a:hover{color:#555}
-</style>
+<title>Systems · Yifan Shao</title>
+<meta name="description" content="Yifan Shao: human-robot interaction researcher at Kyoto University, formerly a theatre director.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
 </head>
-<body>
-<template id="dc">
-<div style="min-height: 100vh; box-sizing: border-box; background: #F4F4F4; color: #0a0a0a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
-<header style="display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; align-items: baseline; padding: 30px 6vw 0">
-<a href="./" style="text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.03em; padding: 4px 0">Yifan Shao</a>
-<nav style="display: flex; flex-wrap: wrap; gap: 4px 36px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">
-<a href="research.html" style="text-decoration: none; padding: 12px 0">Research</a>
-<a href="systems.html" style="text-decoration: none; padding: 12px 0">Systems</a>
-<a href="theatre.html" style="text-decoration: none; padding: 12px 0">Theatre</a>
-<a href="about.html" style="text-decoration: none; padding: 12px 0">About</a>
-</nav>
+<body data-page="systems">
+<div id="shell">
+<header>
+<a class="brand" href="./">Yifan Shao</a>
+<nav aria-label="Sections"><a href="research.html" data-sec="research">Research</a><a href="systems.html" data-sec="systems">Systems</a><a href="theatre.html" data-sec="theatre">Theatre</a><a href="about.html" data-sec="about">About</a></nav>
+<button id="tt" class="tt" type="button" aria-label="Play or pause music" aria-pressed="false" style="--tt-ar:163/126;--tt-dl:9.16%;--tt-dt:11.95%;--tt-dw:59.40%;--tt-ll:85.42%;--tt-lt:71.32%"><img class="tt-deck" src="assets/deck.png" alt=""><span class="tt-disc" aria-hidden="true"><img class="tt-cover" alt=""><span class="tt-ring"></span></span><span class="tt-led" aria-hidden="true"></span></button>
 </header>
-<main style="width: 100%; max-width: 1080px; box-sizing: border-box; margin: 0 auto; padding: 56px 6vw 24px; display: flex; flex-direction: column; gap: 44px; flex: 1">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 14px; color: #3d3d3d">Systems and prototypes</p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.06; letter-spacing: -0.02em">Things I build</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 680px">Software and hardware prototypes I design and build, from robot simulators to wearable devices.</p>
+<main id="view" data-page="systems" data-sec="systems">
+<div class="page">
+<div class="lead">
+<p class="kicker">Systems and prototypes</p>
+<h1>Things I build</h1>
+<p class="intro">Software and hardware prototypes I design and build, from robot simulators to wearable devices.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em">Robot systems</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 24px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
-<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
-<div style="aspect-ratio: 4/3; display: block; background: #000; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)"><video src="assets/992080d95de9.mp4" autoplay muted loop playsinline aria-label="RoboRehearsal: the robot simulator and its motion timeline" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
-</div>
-</div>
-<h3 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">RoboRehearsal</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">A robot simulator and motion edit system · 2026</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.55">A simulator with integrated motion editing tools, part of the MirrorAct authoring system.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
-<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
-<div style="aspect-ratio: 4/3; display: block; background: #000; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)"><video src="assets/821eda47ea15.mp4" autoplay muted loop playsinline aria-label="MirrorBot: a person moves and the humanoid follows" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
+<div class="sec">
+<h2>Interactive works</h2>
+<div class="grid two">
+<a class="card" href="existence.html"><div class="fr "><div class="fr-in" style="--ar:16/9"><video src="assets/existence-loop.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Existence: a sensor worn on the chest and a balloon that breathes with the wearer"></video></div></div><div class="t"><h3>Existence</h3><p class="meta">Passing breath on to the non-living &middot; 2023</p><p class="small">An interactive device that passes human breathing data to physical surrogates.</p></div></a>
+<a class="card" href="soundform.html"><div class="fr "><div class="fr-in" style="--ar:16/9"><video src="assets/p-soundform.mp4" autoplay muted loop playsinline preload="metadata" aria-label="SoundForm: a glowing form that changes with sound"></video></div></div><div class="t"><h3>SoundForm</h3><p class="meta">TouchDesigner &middot; 2022</p><p class="small">Visuals that respond in real time to ambient or internal sound.</p></div></a>
 </div>
 </div>
-<h3 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">MirrorBot</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">Real-time human-to-robot motion mirroring · 2025</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.55">A person moves and the humanoid follows in real time.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
-<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
-<img src="assets/8db0d9dd5ba8.jpg" alt="Mien: face tracking on the left drives a line-drawn robot face on the right" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)">
-</div>
-</div>
-<h3 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Mien</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">A real-time 2D facial expression renderer · 2025</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.55">Renders the robot’s facial expressions in real time.</p>
+<div class="sec">
+<h2>Robot systems</h2>
+<p class="small" style="max-width:680px">The three parts of MirrorAct, the motion authoring system I built for <a href="research.html">my research</a>.</p>
+<div class="grid">
+<div class="card"><div class="fr sm"><div class="fr-in" style="--ar:4/3"><video src="assets/p-rehearsal.mp4" autoplay muted loop playsinline preload="metadata" aria-label="RoboRehearsal: the robot simulator and its motion timeline"></video></div></div><div class="t"><h3>RoboRehearsal</h3><p class="meta">A robot simulator and motion edit system &middot; 2026</p><p class="small">A simulator with integrated motion editing tools.</p></div></div>
+<div class="card"><div class="fr sm"><div class="fr-in" style="--ar:4/3"><video src="assets/p-mirrorbot.mp4" autoplay muted loop playsinline preload="metadata" aria-label="MirrorBot: a person moves and the humanoid follows"></video></div></div><div class="t"><h3>MirrorBot</h3><p class="meta">Real-time human-to-robot motion mirroring &middot; 2025</p><p class="small">A person moves and the humanoid follows in real time.</p></div></div>
+<div class="card"><div class="fr sm"><div class="fr-in" style="--ar:4/3"><img src="assets/mien.jpg" alt="Mien: a camera view of a face beside the rendered robot face" loading="lazy"></div></div><div class="t"><h3>Mien</h3><p class="meta">A real-time 2D facial expression renderer &middot; 2025</p><p class="small">Renders the robot&rsquo;s facial expressions in real time.</p></div></div>
 </div>
 </div>
+<div class="sec">
+<h2>Other projects</h2>
+<div class="rows"><div class="row"><span class="y">AAMAS 2026</span><div><strong>Delivery Robot Routing Problems (DRP) Challenge</strong>, solo entry, ranked 13th. A hybrid multi-agent navigation framework combining behaviour cloning on 286K A*-generated demonstrations with GNN-based multi-agent RL (PPO), with curriculum learning and a priority reservation system for collision-free coordination and deadlock resolution.</div></div><div class="row"><span class="y">MeloSync</span><div><strong>Body-based music recommendation system.</strong> I designed the ML framework: parallel LightGBM models with probability ranking for robust classification on a small dataset. Excellent Team Prize, Dept. of Informatics, Kyoto University.</div></div><div class="row"><span class="y">VoiceChef</span><div><strong>LLM-based visual-voice kitchen assistance system.</strong> I built the backend architecture and the multi-agent prompt pipeline that recognises cooking stages from a single camera. Excellent Team Prize, Dept. of Informatics, Kyoto University.</div></div></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em">Interactive works</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 24px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
-<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
-<img src="assets/3b8a06a34ae4.jpg" alt="Existence: a control box, a balloon and a chest band" style="display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)">
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px">
-<img src="assets/5d1da4eec585.jpg" alt="Existence: setting up the chest band beside the control box and a balloon" style="display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)">
-<img src="assets/1e6970c685c4.jpg" alt="Existence: the control box lit green and red in the dark" style="display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)">
-</div>
-</div>
-</div>
-<h3 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Existence</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">Passing breath on to the non-living · 2023</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.55">An interactive device that passes human breathing data to physical surrogates. I did the full stack: conductive-rubber sensing, circuit assembly, and pneumatic actuation via Arduino.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
-<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
-<div style="aspect-ratio: 4/3; display: block; background: #000; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)"><video src="assets/6379688626f8.mp4" autoplay muted loop playsinline aria-label="SoundForm: a glowing form reacting to sound" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
-</div>
-</div>
-<h3 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">SoundForm</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">TouchDesigner · 2022</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.55">Visuals that respond in real time to ambient or internal sound. Pitch shapes the regularity of a 3D form and volume changes the colour of the light.</p>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em">Other projects</h2>
-<div style="display: flex; flex-direction: column">
-<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: 1px solid #cfcfcf"><div style="flex: 0 0 150px; font-size: 14px; color: #3d3d3d">AAMAS 2026</div><div style="flex: 1 1 320px; min-width: 0; font-size: 16px; line-height: 1.5"><strong>Delivery Robot Routing Problems (DRP) Challenge</strong>, solo entry, ranked 13th. A hybrid multi-agent navigation framework combining behavior cloning on 286K A*-generated demonstrations with GNN-based multi-agent RL (PPO), with curriculum learning and a priority reservation system for collision-free coordination and deadlock resolution.</div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: 1px solid #cfcfcf"><div style="flex: 0 0 150px; font-size: 14px; color: #3d3d3d">MeloSync</div><div style="flex: 1 1 320px; min-width: 0; font-size: 16px; line-height: 1.5"><strong>Body-based music recommendation system.</strong> I designed the ML framework: parallel LightGBM models with probability ranking for robust classification on a small dataset. Excellent Team Prize, Dept. of Informatics, Kyoto University.</div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: 1px solid #cfcfcf"><div style="flex: 0 0 150px; font-size: 14px; color: #3d3d3d">VoiceChef</div><div style="flex: 1 1 320px; min-width: 0; font-size: 16px; line-height: 1.5"><strong>LLM-based visual-voice kitchen assistance system.</strong> I built the backend architecture and the multi-agent prompt pipeline that recognises cooking stages from a single camera. Excellent Team Prize, Dept. of Informatics, Kyoto University.</div></div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em">Studio work</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">Creative Technologist at Fantasy Occur Digital Art Studio, Beijing, 2022–2023. I made prototypes of interactive content with Arduino and TouchDesigner and helped apply them to media such as Kinect and robotic arms.</p>
-<div style="display: flex; flex-direction: column">
-<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: 1px solid #cfcfcf"><div style="flex: 0 0 150px; font-size: 14px; color: #3d3d3d">2023</div><div style="flex: 1 1 320px; min-width: 0; font-size: 16px; line-height: 1.5">The Wheel of Time</div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: 1px solid #cfcfcf"><div style="flex: 0 0 150px; font-size: 14px; color: #3d3d3d">2022</div><div style="flex: 1 1 320px; min-width: 0; font-size: 16px; line-height: 1.5">The Slumbering Colossus and Mirror Lake</div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 0; border-top: 1px solid #cfcfcf"><div style="flex: 0 0 150px; font-size: 14px; color: #3d3d3d">2022</div><div style="flex: 1 1 320px; min-width: 0; font-size: 16px; line-height: 1.5">In the Vision of Mirrored Flowers and Water Moon</div></div>
+<div class="sec">
+<h2>Studio work</h2>
+<p class="small" style="max-width:680px">Creative Technologist at Fantasy Occur Digital Art Studio, Beijing, 2022&ndash;2023. I made prototypes of interactive content with Arduino and TouchDesigner and helped apply them to media such as Kinect and robotic arms.</p>
+<div class="rows"><div class="row"><span class="y">2023</span><div>The Wheel of Time</div></div><div class="row"><span class="y">2022</span><div>The Slumbering Colossus and Mirror Lake</div></div><div class="row"><span class="y">2022</span><div>In the Vision of Mirrored Flowers and Water Moon</div></div></div>
 </div>
 </div>
 </main>
-<footer style="display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; padding: 56px 6vw 32px; font-size: 14px; color: #3d3d3d">
-<span>Yifan Shao · Kyoto and Osaka</span>
-<a href="mailto:shaoyiifan@gmail.com" style="padding: 12px 0; margin: -12px 0">shaoyiifan@gmail.com</a>
-</footer>
+<footer><span>Yifan Shao &middot; Kyoto and Osaka</span><a href="mailto:shaoyiifan@gmail.com">shaoyiifan@gmail.com</a></footer>
 </div>
-</template>
+<script src="music.js"></script>
 <script src="dc.js"></script>
-<script>
-class Component extends DCLogic {
-componentDidMount() {
-/* silent loops start on their own; browsers only allow that when the video is muted */
-Array.prototype.forEach.call(document.querySelectorAll('video[autoplay]'), function (v) { v.muted = true; v.playsInline = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
-}
-renderVals() {
-return { felt: this.props.felt ?? '#1d1d1d' };
-}
-}
-DC.mount(Component, {"felt": "#1d1d1d"});
-</script>
+<script src="home.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

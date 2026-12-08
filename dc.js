@@ -9,9 +9,10 @@
   };
   window.DCLogic = DCLogic;
   window.DC = {
-    mount: function (C, props) {
+    mount: function (C, props, host) {
       var inst = new C(props); if (!inst.props) inst.props = props || {}; if (!inst.state) inst.state = {};
-      var tpl = document.getElementById('dc'); var frag = tpl.content.cloneNode(true);
+      var tpl = (host || document).querySelector('template#dc') || document.getElementById('dc'); var frag = tpl.content.cloneNode(true);
+      var kids = Array.prototype.slice.call(frag.childNodes);
       var binds = [], refs = [];
       var walker = document.createTreeWalker(frag, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
       var n;
@@ -46,10 +47,11 @@
       }
       inst.__render = render;
       render();
-      document.body.appendChild(frag);
+      (host || document.body).appendChild(frag);
       mounted = true;
       render();
       if (inst.componentDidMount) inst.componentDidMount();
+      inst.unmount = function () { if (inst.componentWillUnmount) inst.componentWillUnmount(); inst.__render = null; kids.forEach(function (k) { if (k.parentNode) k.parentNode.removeChild(k); }); };
       return inst;
     }
   };

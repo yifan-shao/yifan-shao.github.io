@@ -3,73 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yifan Shao — Theatre</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<style>
-body{margin:0}
-a{color:#0a0a0a}a:hover{color:#555}
-</style>
+<title>Theatre · Yifan Shao</title>
+<meta name="description" content="Yifan Shao: human-robot interaction researcher at Kyoto University, formerly a theatre director.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
 </head>
-<body>
-<template id="dc">
-<div style="min-height: 100vh; box-sizing: border-box; background: #F4F4F4; color: #0a0a0a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
-<header style="display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; align-items: baseline; padding: 30px 6vw 0">
-<a href="./" style="text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.03em; padding: 4px 0">Yifan Shao</a>
-<nav style="display: flex; flex-wrap: wrap; gap: 4px 36px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">
-<a href="research.html" style="text-decoration: none; padding: 12px 0">Research</a>
-<a href="systems.html" style="text-decoration: none; padding: 12px 0">Systems</a>
-<a href="theatre.html" style="text-decoration: none; padding: 12px 0">Theatre</a>
-<a href="about.html" style="text-decoration: none; padding: 12px 0">About</a>
-</nav>
+<body data-page="theatre">
+<div id="shell">
+<header>
+<a class="brand" href="./">Yifan Shao</a>
+<nav aria-label="Sections"><a href="research.html" data-sec="research">Research</a><a href="systems.html" data-sec="systems">Systems</a><a href="theatre.html" data-sec="theatre">Theatre</a><a href="about.html" data-sec="about">About</a></nav>
+<button id="tt" class="tt" type="button" aria-label="Play or pause music" aria-pressed="false" style="--tt-ar:163/126;--tt-dl:9.16%;--tt-dt:11.95%;--tt-dw:59.40%;--tt-ll:85.42%;--tt-lt:71.32%"><img class="tt-deck" src="assets/deck.png" alt=""><span class="tt-disc" aria-hidden="true"><img class="tt-cover" alt=""><span class="tt-ring"></span></span><span class="tt-led" aria-hidden="true"></span></button>
 </header>
-<main style="width: 100%; max-width: 1080px; box-sizing: border-box; margin: 0 auto; padding: 56px 6vw 24px; display: flex; flex-direction: column; gap: 44px; flex: 1">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 14px; color: #3d3d3d">Theatre · 2020–2022 · Writer and director</p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.06; letter-spacing: -0.02em">Theatre</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 680px">Before robotics I worked as a theatre director. These are works I wrote and directed.</p>
+<main id="view" data-page="theatre" data-sec="theatre">
+<div class="page">
+<div class="lead">
+<p class="kicker">Theatre &middot; 2020&ndash;2022 &middot; Writer and director</p>
+<h1>Theatre</h1>
+<p class="intro">Before robotics I worked as a theatre director. These are works I wrote and directed, and one I made with two other artists.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em">2.0→2.1</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">Theatrical work, 90 min · 2021 · P4 Theatre, Beijing</p>
-<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
-<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
-<img src="assets/5d738cebf596.jpg" alt="Scene from 2.0→2.1" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)">
+<div class="grid">
+<a class="card" href="2-0-2-1.html"><div class="fr "><div class="fr-in" style="--ar:1/1"><video src="assets/t2021c.mp4" autoplay muted loop playsinline preload="metadata" aria-label="2.0 to 2.1: scenes from the performance"></video></div></div><div class="t"><h3>2.0&rarr;2.1</h3><p class="meta">Theatrical work, 90 min &middot; 2021 &middot; P4 Theatre, Beijing</p></div></a>
+<a class="card" href="sheng-sheng.html"><div class="fr "><div class="fr-in" style="--ar:1/1"><video src="assets/sheng2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Sheng Sheng: scenes from the performance"></video></div></div><div class="t"><h3>Sheng Sheng</h3><p class="meta">Theatrical work, 85 min &middot; 2020 &middot; Xigua Theatre, Guangzhou</p></div></a>
+<a class="card" href="purples.html"><div class="fr "><div class="fr-in" style="--ar:1/1"><video src="assets/purples2.mp4#t=18" autoplay muted loop playsinline preload="metadata" aria-label="Purples: scenes from the project"></video></div></div><div class="t"><h3>Purples</h3><p class="meta">Participatory art: theatre, game, text, social media &middot; 2021&ndash;2022 &middot; Beijing and Hangzhou</p></div></a>
 </div>
+<div class="sec">
+<h2>Also</h2>
+<div class="rows"><div class="row"><span class="y">2022</span><div><strong>12 Frames</strong>, a 12-hour performance work. Writer and director. OōEli, Hangzhou. Made during the <a href="purples.html">Purples</a> residency at BY ART MATTERS.</div></div><div class="row"><span class="y">2022</span><div>Art residency, BY ART MATTERS, Hangzhou, as theatre artist.</div></div></div>
 </div>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 680px">A non-linear piece assembled from fragments of life in bars, theatres, rehearsal rooms and underground venues. It is a play within a play that looks at how we act and live, and at the move from the modern to the postmodern once the grand narratives are gone. It is a portrait, not a critique.</p>
-<a href="https://www.bilibili.com/video/BV14f4y1s7kt/" style="font-size: 16px; padding: 10px 0">Watch the complete work on Bilibili →</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em">Sheng Sheng</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">Theatrical work, 85 min · 2020 · Xigua Theatre, Guangzhou · 3rd Place, Guangzhou Youth Theatre Festival</p>
-<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
-<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
-<img src="assets/ea1c490cf5a1.jpg" alt="Scene from Sheng Sheng" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)">
-</div>
-</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">[ONE OR TWO SENTENCES about the piece.]</p>
-<a href="https://www.bilibili.com/video/BV1yT4y1L783/" style="font-size: 16px; padding: 10px 0">Watch the complete work on Bilibili →</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em">12 Frames</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">12-hour performance work · 2022 · OōEli, Hangzhou</p>
-<a href="purples.html" style="font-size: 16px; padding: 10px 0">Made during the Purples residency →</a>
 </div>
 </main>
-<footer style="display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; padding: 56px 6vw 32px; font-size: 14px; color: #3d3d3d">
-<span>Yifan Shao · Kyoto and Osaka</span>
-<a href="mailto:shaoyiifan@gmail.com" style="padding: 12px 0; margin: -12px 0">shaoyiifan@gmail.com</a>
-</footer>
+<footer><span>Yifan Shao &middot; Kyoto and Osaka</span><a href="mailto:shaoyiifan@gmail.com">shaoyiifan@gmail.com</a></footer>
 </div>
-</template>
+<script src="music.js"></script>
 <script src="dc.js"></script>
-<script>
-class Component extends DCLogic {
-renderVals() {
-return { felt: this.props.felt ?? '#1d1d1d' };
-}
-}
-DC.mount(Component, {"felt": "#1d1d1d"});
-</script>
+<script src="home.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Existence · Yifan Shao</title>
+<meta name="description" content="Yifan Shao: human-robot interaction researcher at Kyoto University, formerly a theatre director.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body data-page="existence">
+<div id="shell">
+<header>
+<a class="brand" href="./">Yifan Shao</a>
+<nav aria-label="Sections"><a href="research.html" data-sec="research">Research</a><a href="systems.html" data-sec="systems">Systems</a><a href="theatre.html" data-sec="theatre">Theatre</a><a href="about.html" data-sec="about">About</a></nav>
+<button id="tt" class="tt" type="button" aria-label="Play or pause music" aria-pressed="false" style="--tt-ar:163/126;--tt-dl:9.16%;--tt-dt:11.95%;--tt-dw:59.40%;--tt-ll:85.42%;--tt-lt:71.32%"><img class="tt-deck" src="assets/deck.png" alt=""><span class="tt-disc" aria-hidden="true"><img class="tt-cover" alt=""><span class="tt-ring"></span></span><span class="tt-led" aria-hidden="true"></span></button>
+</header>
+<main id="view" data-page="existence" data-sec="systems">
+<div class="page">
+<div class="lead">
+<p class="kicker"><a href="systems.html">&larr; Systems</a> &middot; Interactive work &middot; 2023</p>
+<h1>Existence</h1>
+<p class="intro">Passing breath on to the non-living.</p>
+</div>
+<div class="fr "><div class="fr-in" style="--ar:16/9"><video src="assets/existence.mp4" poster="assets/existence-poster.jpg" controls playsinline preload="none" aria-label="Existence: demonstration video"></video></div></div>
+<div class="split">
+<div class="prose">
+<p>Existence is a device that collects a person&rsquo;s breathing and passes that breath on to things that are not alive.</p>
+<p>A doll, a watch, a table: everyday objects fade from our awareness once we stop using them. People we love who live far away can fade in the same way. I wanted to know whether digital media could make such things, and such people, present again.</p>
+<p>A unit worn on the chest holds a strip of conductive rubber whose resistance changes as the chest rises and falls. After processing, that signal drives two air pumps connected to solenoid valves, and the object at the other end breathes with the wearer.</p>
+<p>It is a prototype. It shows that a living being&rsquo;s physiological data can be given to a physical surrogate at a distance, and I see it as a possible medium for empathy between people who are far apart.</p>
+</div>
+<dl class="facts"><dt>Year</dt><dd>2023</dd><dt>Role</dt><dd>Concept and full-stack development</dd><dt>Sensing</dt><dd>Conductive rubber worn on the chest</dd><dt>Actuation</dt><dd>Two air pumps and solenoid valves, driven by Arduino</dd></dl>
+</div>
+<div class="grid">
+<div class="card"><div class="fr sm"><div class="fr-in" style="--ar:3/2"><img src="assets/exist-device.jpg" alt="The device: a small circuit and pump unit beside a white inflatable form" loading="lazy"></div></div></div>
+<div class="card"><div class="fr sm"><div class="fr-in" style="--ar:3/2"><img src="assets/exist-setup.jpg" alt="A person wearing the chest sensor next to the breathing object" loading="lazy"></div></div></div>
+<div class="card"><div class="fr sm"><div class="fr-in" style="--ar:3/2"><img src="assets/existence.jpg" alt="Existence: views of the device and the wearer" loading="lazy"></div></div></div>
+</div>
+<a class="more" href="systems.html">&larr; All systems and prototypes</a>
+</div>
+</main>
+<footer><span>Yifan Shao &middot; Kyoto and Osaka</span><a href="mailto:shaoyiifan@gmail.com">shaoyiifan@gmail.com</a></footer>
+</div>
+<script src="music.js"></script>
+<script src="dc.js"></script>
+<script src="home.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
