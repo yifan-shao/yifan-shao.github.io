@@ -1,0 +1,56 @@
+/* Minimal page runtime: fills {{holes}} in the page template from the component's renderVals(). */
+(function () {
+  var HOLE = /\{\{\s*([\w$]+)\s*\}\}/g;
+  function DCLogic(props) { this.props = props || {}; this.state = {}; }
+  DCLogic.prototype.setState = function (p) {
+    if (!this.state) this.state = {};
+    for (var k in p) this.state[k] = p[k];
+    if (this.__render) this.__render();
+  };
+  window.DCLogic = DCLogic;
+  window.DC = {
+    mount: function (C, props) {
+      var inst = new C(props); if (!inst.props) inst.props = props || {}; if (!inst.state) inst.state = {};
+      var tpl = document.getElementById('dc'); var frag = tpl.content.cloneNode(true);
+      var binds = [], refs = [];
+      var walker = document.createTreeWalker(frag, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+      var n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeType === 3) { if (n.nodeValue.indexOf('{{') >= 0) binds.push({ node: n, tpl: n.nodeValue }); continue; }
+        var at = Array.prototype.slice.call(n.attributes);
+        for (var i = 0; i < at.length; i++) {
+          var a = at[i]; if (a.value.indexOf('{{') < 0) continue;
+          if (a.name === 'ref') { var m = /\{\{\s*([\w$]+)\s*\}\}/.exec(a.value); refs.push({ el: n, key: m && m[1] }); n.removeAttribute('ref'); }
+          else binds.push({ el: n, name: a.name, tpl: a.value });
+        }
+      }
+      var busy = false, again = false, mounted = false;
+      function fill(vals) {
+        binds.forEach(function (b) {
+          var v = b.tpl.replace(HOLE, function (_, k) { var x = vals[k]; return x == null ? '' : String(x); });
+          if (b.last === v) return; b.last = v;
+          if (b.node) b.node.nodeValue = v; else b.el.setAttribute(b.name, v);
+        });
+      }
+      function render() {
+        if (busy) { again = true; return; }
+        busy = true;
+        try {
+          do {
+            again = false;
+            var vals = inst.renderVals ? inst.renderVals() : {};
+            fill(vals);
+            if (mounted) refs.forEach(function (r) { var f = vals[r.key]; if (typeof f === 'function') f(r.el); });
+          } while (again);
+        } finally { busy = false; }
+      }
+      inst.__render = render;
+      render();
+      document.body.appendChild(frag);
+      mounted = true;
+      render();
+      if (inst.componentDidMount) inst.componentDidMount();
+      return inst;
+    }
+  };
+})();

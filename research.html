@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yifan Shao — Research</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0a0a0a}a:hover{color:#555}
+</style>
+</head>
+<body>
+<template id="dc">
+<div style="min-height: 100vh; box-sizing: border-box; background: #F4F4F4; color: #0a0a0a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; align-items: baseline; padding: 30px 6vw 0">
+<a href="./" style="text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.03em; padding: 4px 0">Yifan Shao</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 36px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">
+<a href="research.html" style="text-decoration: none; padding: 12px 0">Research</a>
+<a href="systems.html" style="text-decoration: none; padding: 12px 0">Systems</a>
+<a href="theatre.html" style="text-decoration: none; padding: 12px 0">Theatre</a>
+<a href="about.html" style="text-decoration: none; padding: 12px 0">About</a>
+</nav>
+</header>
+<main style="width: 100%; max-width: 1080px; box-sizing: border-box; margin: 0 auto; padding: 56px 6vw 24px; display: flex; flex-direction: column; gap: 44px; flex: 1">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px; color: #3d3d3d">Research · Human-Robot Interaction Lab, Kyoto University · 2025–present · Supervisor: Prof. Takayuki Kanda</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.06; letter-spacing: -0.02em">Somatic Approaches to Expressive Motion Authoring for Humanoids</h1>
+</div>
+<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
+<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
+<div style="aspect-ratio: 16/9; background: #000; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)"><video src="assets/44204e34c968.mp4" poster="assets/049492a797e3.jpg" controls playsinline preload="metadata" aria-label="Project video: Somatic Training Drives Expressivity, 2 min 47 s" style="display: block; width: 100%; height: 100%"></video></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px">
+<div style="flex: 999 1 420px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 680px">Can the bodily training that actors use help people design more expressive motion for humanoid robots? I conceived this project and led it from the first idea through system development, the user study and the writing.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 680px">The study was a controlled experiment on somatic training for robot motion design with 32 designers. The motions they made were rated by 16 independent raters.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">[ONE OR TWO SENTENCES: the main finding, in your words.]</p>
+</div>
+</div>
+<div style="flex: 1 1 280px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 14px 16px; font-size: 15px; line-height: 1.5; color: #0a0a0a; background: linear-gradient(180deg, #fbfbfb 0%, #cfcfcf 48%, #b2b2b2 52%, #e6e6e6 100%); box-shadow: 0 2px 4px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.25)"><strong style="font-family: 'Space Grotesk', sans-serif">Publication</strong><br>Yi-Fan Shao, Stela H. Seo, Jani Even, and Takayuki Kanda. “Somatic Training Drives Expressivity: A Framework for Humanoid Motion Design.” ACM/IEEE International Conference on Human-Robot Interaction (HRI ’27). Accepted, to appear.</div>
+<a href="#" style="padding: 10px 0">Paper (PDF) [LINK]</a>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em">MirrorAct, the authoring system</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 680px">I built the motion authoring system used in the study myself. It has three parts.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
+<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
+<div style="aspect-ratio: 4/3; background: #000; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)"><video src="assets/992080d95de9.mp4" autoplay muted loop playsinline aria-label="RoboRehearsal: the robot simulator and its motion timeline" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
+</div>
+</div>
+<h3 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">RoboRehearsal</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">Robot simulator and motion editing · 2026</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">A robot simulator with integrated motion editing tools.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
+<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
+<img src="assets/b1eb452e10b7.jpg" alt="MirrorBot: a person raises both arms and the humanoid robot does the same" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)">
+</div>
+</div>
+<h3 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">MirrorBot</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">Real-time motion mirroring · 2025</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">The robot mirrors a person’s movement in real time.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="padding: 5px; background: linear-gradient(155deg, #f4f4f4 0%, #b4b4b4 32%, #e8e8e8 56%, #8f8f8f 100%); box-shadow: 0 30px 44px -22px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3)">
+<div style="padding: 14px; background-color: {{felt}}; box-shadow: inset 0 5px 14px rgba(0,0,0,.45)">
+<img src="assets/8db0d9dd5ba8.jpg" alt="Mien: face tracking on the left drives a line-drawn robot face on the right" style="display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.5)">
+</div>
+</div>
+<h3 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Mien</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3d3d; max-width: 680px">Facial expression renderer · 2025</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">A real-time 2D facial expression renderer for the robot’s face.</p>
+</div>
+</div>
+<a href="systems.html" style="padding: 10px 0; font-size: 16px">All systems and prototypes →</a>
+</div>
+</main>
+<footer style="display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; padding: 56px 6vw 32px; font-size: 14px; color: #3d3d3d">
+<span>Yifan Shao · Kyoto and Osaka</span>
+<a href="mailto:shaoyiifan@gmail.com" style="padding: 12px 0; margin: -12px 0">shaoyiifan@gmail.com</a>
+</footer>
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+componentDidMount() {
+Array.prototype.forEach.call(document.querySelectorAll('video[autoplay]'), function (v) { v.muted = true; v.playsInline = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+}
+renderVals() {
+return { felt: this.props.felt ?? '#1d1d1d' };
+}
+}
+DC.mount(Component, {"felt": "#1d1d1d"});
+</script>
+</body>
+</html>
