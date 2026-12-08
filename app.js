@@ -13,7 +13,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('header nav a'), function (a) {
       var on = a.getAttribute('data-sec') === (v.getAttribute('data-sec') || ''); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (page === 'home' && window.HomeComponent) { home = DC.mount(window.HomeComponent, { felt: '#d7dddb' }, v); }
+    if (page === 'home' && window.HomeComponent) { home = DC.mount(window.HomeComponent, { felt: '#d7dddb' }, v); setTimeout(function () { ['research.html', 'systems.html', 'theatre.html', 'purples.html', '2-0-2-1.html', 'about.html'].forEach(function (p) { get(new URL(p, location.href).pathname).catch(function () {}); }); }, 1200); }
     wake();
   }
   function leave() {
@@ -45,11 +45,34 @@
   /* From an object in the case: the camera pushes in on it, the rest goes dark, and the light comes back on the page it leads to. */
   var busy = false;
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  /* lay the next page out, unseen, to learn exactly where its opening picture will sit */
+  function heroRect(txt) {
+    try {
+      var doc = new DOMParser().parseFromString(txt, 'text/html'); var nv = doc.getElementById('view'); if (!nv) return null;
+      var g = document.createElement('div'); var v = document.getElementById('view');
+      g.style.cssText = 'position:absolute;left:0;right:0;top:' + v.offsetTop + 'px;visibility:hidden;pointer-events:none;display:flex;flex-direction:column';
+      g.innerHTML = nv.innerHTML;
+      Array.prototype.forEach.call(g.querySelectorAll('video,img,iframe,source'), function (m) { m.removeAttribute('src'); m.removeAttribute('poster'); m.removeAttribute('autoplay'); });
+      document.body.setAttribute('data-ghost', nv.getAttribute('data-page') || '');
+      document.getElementById('shell').appendChild(g);
+      var h = g.querySelector('[data-hero] .fr-in') || g.querySelector('.fr-in'); var r = null;
+      if (h) { var b = h.getBoundingClientRect(); r = { left: b.left + scrollX, top: b.top + scrollY, width: b.width, height: b.height }; }
+      g.remove(); document.body.removeAttribute('data-ghost');
+      return r && r.width > 0 ? r : null;
+    } catch (e) { return null; }
+  }
   function push(a, url) {
     var n = ++seq; var clean = url.split('#')[0]; busy = true;
-    var o = a.getBoundingClientRect(); var vw = innerWidth, vh = innerHeight;
-    var tw = Math.min(vw * .88, 1080 - vw * .12, (vh * .78) * o.width / o.height); var s = tw / o.width;
-    var dx = vw / 2 - (o.left + o.width / 2), dy = vh / 2 - (o.top + o.height / 2);
+    get(clean).then(function (txt) { if (n !== seq) { busy = false; return; } push2(a, url, txt, n); }).catch(function () { delete cache[clean]; location.href = url; });
+  }
+  function push2(a, url, txt, n) {
+    var clean = url.split('#')[0];
+    var el = a; if (a.classList.contains('phit')) { for (var q = a.previousElementSibling; q; q = q.previousElementSibling) { if (q.classList.contains('proj')) { el = q; break; } } }
+    var o = el.getBoundingClientRect(); var vw = innerWidth, vh = innerHeight;
+    var tg = heroRect(txt);
+    var s, dx, dy;
+    if (tg) { s = Math.max(tg.width / o.width, tg.height / o.height); dx = tg.left + tg.width / 2 - (o.left + o.width / 2); dy = tg.top + tg.height / 2 - (o.top + o.height / 2); }
+    else { var tw = Math.min(vw * .88, 1080 - vw * .12, (vh * .78) * o.width / o.height); s = tw / o.width; dx = vw / 2 - (o.left + o.width / 2); dy = vh / 2 - (o.top + o.height / 2); }
     var src = null; Array.prototype.forEach.call(document.querySelectorAll('#view video'), function (v) {
       if (v.offsetParent === null || v.paused || v.style.visibility === 'hidden') return; var r = v.getBoundingClientRect(); var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       if (cx > o.left && cx < o.right && cy > o.top && cy < o.bottom && !v.classList.contains('under')) src = v;
@@ -60,7 +83,7 @@
     document.body.appendChild(hole); document.documentElement.style.overflow = 'hidden';
     shell.style.transformOrigin = (o.left + o.width / 2 + scrollX) + 'px ' + (o.top + o.height / 2 + scrollY) + 'px';
     shell.style.transition = 'transform .85s cubic-bezier(.6,0,.2,1)';
-    var page = get(clean); var t1 = performance.now();
+    var page = Promise.resolve(txt); var t1 = performance.now();
     new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(function () {
       var tf = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
       shell.style.transform = tf; hole.style.transform = tf; hole.style.boxShadow = '0 0 0 300vmax rgba(0,0,0,1)';
