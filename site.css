@@ -26,14 +26,13 @@ a{color:#0a0a0a}a:hover{color:#555}
 @keyframes ttspin{to{rotate:360deg}}
 body[data-page="home"] .tt{display:none}
 body:not([data-page="home"]) #shell>header{padding-right:calc(max(20px,2.2vw) + 104px + 28px)}
-@media(max-width:1180px){.tt{position:absolute;top:26px}}
 @media(max-width:760px){
   #shell>header{padding-top:22px}
   .brand{font-size:30px}
   #shell>header nav{gap:2px 22px;font-size:15px;width:100%}
-  .tt{width:78px;top:16px;right:6vw}
+  .tt{width:66px;top:14px;right:12px}
   body:not([data-page="home"]) #shell>header{padding-right:6vw}
-  body:not([data-page="home"]) .brand{margin-right:90px}
+  body:not([data-page="home"]) .brand{margin-right:70px}
 }
 
 /* sub-pages */
@@ -87,3 +86,25 @@ url(assets/fr-el.png) left top/var(--t) var(--t) repeat-y,url(assets/fr-er.png) 
 .fr-in>video[controls]{object-fit:contain}
 
 .fr.hero.sq{width:min(100%,460px)}
+
+/* theatre: the picture is thrown on the wall by a projector, soft at the edges and otherwise untouched */
+.pj{position:relative}
+.pj.lit{margin-top:58px}
+.pj.sq{width:min(100%,460px)}
+.pj-pic{position:relative;display:block;aspect-ratio:var(--ar,16/9);background:#000;-webkit-mask-image:linear-gradient(to right,transparent,#000 3.5%,#000 96.5%,transparent),linear-gradient(to bottom,transparent,#000 4.5%,#000 95.5%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 3.5%,#000 96.5%,transparent),linear-gradient(to bottom,transparent,#000 4.5%,#000 95.5%,transparent);mask-composite:intersect}
+.pj-pic>img,.pj-pic>video,.pj-pic>iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;object-fit:cover}
+.pj-pic>video[controls]{object-fit:contain}
+.pj::before{content:'';position:absolute;inset:-14px;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));filter:blur(10px);z-index:-1;pointer-events:none}
+.pj-unit{position:absolute;right:-6px;top:-66px;width:88px;height:auto;z-index:3;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28));pointer-events:none}
+.pj-beam{position:absolute;left:0;right:0;top:-40px;height:60px;background:linear-gradient(to bottom,rgba(255,255,255,.95),rgba(255,255,255,.35));clip-path:polygon(calc(100% - 78px) 0,calc(100% - 70px) 0,100% 100%,0 100%);filter:blur(3px);opacity:.9;pointer-events:none;z-index:2}
+a.card .pj{transition:transform .3s cubic-bezier(.2,.7,.2,1),filter .3s}
+a.card:hover .pj{transform:translateY(-4px);filter:brightness(1.06)}
+.page{isolation:isolate}
+
+/* opening: black, a light passes over the frame, the tubes stutter, then everything is on */
+html.intro body::before{content:'';position:fixed;inset:0;background:#000;z-index:199}
+#intro-out,#intro-in,#intro-band,#intro-bloom{position:fixed;pointer-events:none}
+#intro-out{z-index:200;box-shadow:0 0 0 300vmax #000;pointer-events:all}
+#intro-in{z-index:201;background:#000}
+#intro-band{z-index:202;background:#000}
+#intro-bloom{z-index:203;mix-blend-mode:screen;opacity:0;background:linear-gradient(to bottom,rgba(255,255,255,.95),rgba(255,255,255,.28) 12%,transparent 34%,transparent 66%,rgba(255,255,255,.28) 88%,rgba(255,255,255,.95));filter:blur(5px)}

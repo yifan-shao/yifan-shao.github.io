@@ -1,6 +1,61 @@
 /* Page changes without a full reload, so the music carries on. Every page is still a real file and opens on its own. */
 (function () {
-  var home = null;
+  var home = null, first = true;
+
+  /* Opening of the home page. It doubles as the loading screen: the light keeps passing over the frame until the case has loaded, and always passes at least once. */
+  function intro() {
+    var root = document.documentElement;
+    var box = null; Array.prototype.forEach.call(document.querySelectorAll('.case-l,.case-p'), function (c) { if (c.offsetParent !== null) box = c; });
+    if (!box) { root.classList.remove('intro'); return; }
+    var land = box.classList.contains('case-l');
+    var mk = function (id) { var d = document.createElement('div'); d.id = id; document.body.appendChild(d); return d; };
+    var out = mk('intro-out'), inn = mk('intro-in'), band = mk('intro-band'), bloom = mk('intro-bloom');
+    var lay = function () {
+      var r = box.getBoundingClientRect(); var u = r.width / (land ? 53.64 : 23.22); var a = .74 * u, b = 1.56 * u;
+      var set = function (el, m) { el.style.left = (r.left + m) + 'px'; el.style.top = (r.top + m) + 'px'; el.style.width = (r.width - 2 * m) + 'px'; el.style.height = (r.height - 2 * m) + 'px'; };
+      set(out, a); set(band, a - 1); set(inn, b); set(bloom, b);
+    };
+    lay(); window.addEventListener('resize', lay);
+    var lock = root.style.overflow; root.style.overflow = 'hidden';
+    root.classList.remove('intro');
+    var ready = false;
+    var img = box.querySelector('img'); var okImg = function () { return !img || (img.complete && img.naturalWidth > 0); };
+    var poll = setInterval(function () { lay(); if (okImg() && document.readyState === 'complete') { ready = true; clearInterval(poll); } }, 120);
+    setTimeout(function () { ready = true; }, 9000);
+    /* the light: a soft slanted band that travels across; only where it falls can the metal be seen */
+    var PASS = 2300, t0 = null, passes = 0;
+    var paint = function (p, dim) {
+      var c = -30 + p * 160; var w = 16;
+      var g = 'linear-gradient(105deg,#000 ' + (c - w) + '%,rgba(0,0,0,' + dim + ') ' + (c - w * .45) + '%,rgba(0,0,0,' + (dim * .2) + ') ' + c + '%,rgba(0,0,0,' + dim + ') ' + (c + w * .45) + '%,#000 ' + (c + w) + '%)';
+      band.style.webkitMaskImage = g; band.style.maskImage = g;
+    };
+    var sweep = function (ts) {
+      if (t0 === null) t0 = ts; var p = (ts - t0) / PASS;
+      if (p >= 1) { passes++; if (ready && passes >= 1) { paint(2, 1); flicker(); return; } t0 = ts; p = 0; }
+      var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      paint(e, .55); requestAnimationFrame(sweep);
+    };
+    paint(-1, 1); requestAnimationFrame(sweep);
+    /* the tubes catch, drop out and catch again before they stay on */
+    var flicker = function () {
+      band.style.webkitMaskImage = 'none'; band.style.maskImage = 'none';
+      var lit = function (v) { inn.style.opacity = String(1 - v); band.style.opacity = String(1 - Math.min(1, v * 1.15)); bloom.style.opacity = String(Math.min(1, v * 1.2)); };
+      lit(0);
+      var steps = [[260, .5], [55, 0], [150, .22], [40, 0], [330, .75], [70, .1], [45, .6], [35, 0], [240, .35], [60, 0], [420, 1]];
+      var i = 0; var next = function () {
+        if (i >= steps.length) { finish(); return; }
+        var st = steps[i++]; setTimeout(function () { lit(st[1]); next(); }, st[0]);
+      };
+      next();
+    };
+    var finish = function () {
+      box.style.transition = 'filter .7s ease-out'; box.style.filter = 'brightness(1.28)';
+      requestAnimationFrame(function () { box.style.filter = 'brightness(1)'; });
+      bloom.style.transition = 'opacity .7s ease-out'; bloom.style.opacity = '0';
+      out.style.transition = 'box-shadow .75s ease-out'; out.style.boxShadow = '0 0 0 300vmax rgba(0,0,0,0)'; out.style.pointerEvents = 'none';
+      setTimeout(function () { [out, inn, band, bloom].forEach(function (d) { d.remove(); }); box.style.transition = ''; box.style.filter = ''; root.style.overflow = lock; window.removeEventListener('resize', lay); }, 820);
+    };
+  }
   function isHome() { var v = document.getElementById('view'); return v && v.getAttribute('data-page') === 'home'; }
   function wake() {
     Array.prototype.forEach.call(document.querySelectorAll('#view video[autoplay]'), function (v) {
@@ -15,6 +70,9 @@
     });
     if (page === 'home' && window.HomeComponent) { home = DC.mount(window.HomeComponent, { felt: '#d7dddb' }, v); setTimeout(function () { ['research.html', 'systems.html', 'theatre.html', 'purples.html', '2-0-2-1.html', 'about.html'].forEach(function (p) { get(new URL(p, location.href).pathname).catch(function () {}); }); }, 1200); }
     wake();
+    if (page === 'home' && first) intro();
+    first = false;
+    document.documentElement.classList.remove('intro-wait');
   }
   function leave() {
     if (home) { try { home.unmount(); } catch (e) {} home = null; }
@@ -55,7 +113,7 @@
       Array.prototype.forEach.call(g.querySelectorAll('video,img,iframe,source'), function (m) { m.removeAttribute('src'); m.removeAttribute('poster'); m.removeAttribute('autoplay'); });
       document.body.setAttribute('data-ghost', nv.getAttribute('data-page') || '');
       document.getElementById('shell').appendChild(g);
-      var h = g.querySelector('[data-hero] .fr-in') || g.querySelector('.fr-in'); var r = null;
+      var h = g.querySelector('[data-hero] .pic') || g.querySelector('.fr-in'); var r = null;
       if (h) { var b = h.getBoundingClientRect(); r = { left: b.left + scrollX, top: b.top + scrollY, width: b.width, height: b.height }; }
       g.remove(); document.body.removeAttribute('data-ghost');
       return r && r.width > 0 ? r : null;
@@ -99,7 +157,7 @@
       return wait(car ? 200 : 0).then(function () {
         shell.style.transition = 'none'; shell.style.transform = ''; shell.style.transformOrigin = '';
         if (!swap(txt, url, true)) { done(); return; }
-        var hero = document.querySelector('#view [data-hero] .fr-in') || document.querySelector('#view .fr-in');
+        var hero = document.querySelector('#view [data-hero] .pic') || document.querySelector('#view .fr-in');
         var h = hero ? hero.getBoundingClientRect() : end;
         if (car) { car.style.left = h.left + 'px'; car.style.top = h.top + 'px'; car.style.width = h.width + 'px'; car.style.height = h.height + 'px'; }
         /* hand over to the page's own picture once it shows the same moment */

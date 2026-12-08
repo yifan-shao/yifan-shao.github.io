@@ -79,7 +79,7 @@ H.wake = function () {
 Array.prototype.forEach.call(document.querySelectorAll('video.pv'), function (v) {
 if (v.offsetParent === null) return;
 v.muted = true; v.defaultMuted = true; v.playsInline = true;
-if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+if (!v.getAttribute('src')) { v.src = v.getAttribute('data-src'); if (v.getAttribute('data-lead')) v.addEventListener('loadedmetadata', function () { try { if (v.duration && isFinite(v.duration)) v.currentTime = Math.random() * v.duration; } catch (e) {} }, { once: true }); }
 if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
 if (v.getAttribute('data-lead') && !v._sync) {
 v._sync = true;
