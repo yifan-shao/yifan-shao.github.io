@@ -52,7 +52,7 @@
     function paint() {
       var i = M.info();
       if (cover.getAttribute('src') !== i.cover) cover.setAttribute('src', i.cover);
-      ring(rg, M.label(), rg.offsetWidth || 62);
+      var d = disc.getBoundingClientRect().width; if (!d) return; ring(rg, M.label(), d);
       disc.style.animationPlayState = M.playing ? 'running' : 'paused';
       led.classList.toggle('on', M.playing);
       root.setAttribute('aria-pressed', M.playing ? 'true' : 'false');
@@ -60,5 +60,9 @@
     }
     root.addEventListener('click', function () { M.toggle(); });
     M.on(paint); paint();
+    /* the letters are sized from the disc, so lay them out again whenever the disc changes size */
+    var relay = function () { rg._t = null; paint(); };
+    if (window.ResizeObserver) new ResizeObserver(relay).observe(disc);
+    window.addEventListener('load', relay); if (document.fonts && document.fonts.ready) document.fonts.ready.then(relay);
   };
 })();
