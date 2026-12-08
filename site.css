@@ -85,3 +85,5 @@ url(assets/fr-el.png) left top/var(--t) var(--t) repeat-y,url(assets/fr-er.png) 
 .fr-in::after{content:'';position:absolute;inset:0;box-shadow:inset 0 4px 9px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
 .fr-in>img,.fr-in>video,.fr-in>iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;object-fit:cover}
 .fr-in>video[controls]{object-fit:contain}
+
+.fr.hero.sq{width:min(100%,460px)}
