@@ -218,14 +218,14 @@ this._pickFelt = pick;
 /* MUSIC: put the track's address here once the file is supplied */
 /* each entry: address, chance. One is drawn per visit; when it ends another is drawn */
 this._tracks = [
-['track-39529ec9', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
-['track-59b07773', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
-['track-ecdd06b0', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
-['track-2326cbf8', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
-['track-09f35580', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
-['track-dc3f4913', 10, 'Sensitive', 'Mr Twin Sister', 'assets/035b88f03d33.jpg'],
-['track-b10d8a5f', 8, 'Africa', 'D\'Angelo', 'assets/127c4f628758.jpg'],
-['track-a93e69f2', 7, 'Futura Free', 'Frank Ocean', 'assets/175a9b288fef.jpg']
+['assets/39529ec92bc3.mp4', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
+['assets/59b077730667.mp4', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
+['assets/ecdd06b0df9e.mp4', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
+['assets/2326cbf8801f.mp4', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
+['assets/09f35580a132.mp4', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
+['assets/dc3f4913ca2b.mp4', 10, 'Sensitive', 'Mr Twin Sister', 'assets/035b88f03d33.jpg'],
+['assets/b10d8a5f5be2.mp4', 8, 'Africa', 'D\'Angelo', 'assets/127c4f628758.jpg'],
+['assets/a93e69f21631.mp4', 7, 'Futura Free', 'Frank Ocean', 'assets/175a9b288fef.jpg']
 ];
 this._label = function () {
 var n = ''; self._tracks.forEach(function (t) { if (t[0] === self._cur) n = t[2] + ' \u00b7 ' + t[3]; });
@@ -242,7 +242,7 @@ for (var i = 0; i < t.length; i++) { var c = document.createElement('i'); c.text
 });
 };
 this._cover = function () { var c = ''; self._tracks.forEach(function (t) { if (t[0] === self._cur) c = t[4]; }); return c; };
-this._track = ''; /* audio files are not published yet: the record player turns, silently */
+this._track = 'on';
 this._draw = function () {
 var list = self._tracks.filter(function (t) { return t[0] !== self._cur || self._tracks.length < 2; });
 var tot = 0; list.forEach(function (t) { tot += t[1]; }); var r = Math.random() * tot;
