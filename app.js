@@ -94,8 +94,7 @@
     e.preventDefault();
     if (u.pathname === location.pathname) { window.scrollTo(0, 0); return; }
     if (busy) return;
-    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!calm && isHome() && a.closest('#case') && a.offsetParent !== null) { push(a, u.pathname + u.search + u.hash); return; }
+    if (isHome() && a.closest('#case') && a.offsetParent !== null) { push(a, u.pathname + u.search + u.hash); return; }
     go(u.pathname + u.search + u.hash, true);
   });
   window.addEventListener('popstate', function () { go(location.pathname + location.search, false); });
