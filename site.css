@@ -111,8 +111,10 @@ html.intro body::before{content:'';position:fixed;inset:0;background:#000;z-inde
 .intro-tint{position:absolute;inset:0;mix-blend-mode:multiply;opacity:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 html.io-tv .tvclip,html.io-tv .tvclip-p{opacity:0}
 html.io-scr video[data-src*="93bbeaf7670b"]{opacity:0}
-html.io-pj .beam,html.io-pj .under,html.io-pj .proj,html.io-pj .ptip{opacity:0!important}
-html.io-fade .beam,html.io-fade .under,html.io-fade .proj{transition:opacity 2s ease-in-out}
+html.io-beam .beam{opacity:0!important}
+html.io-pj .under,html.io-pj .proj,html.io-pj .ptip{opacity:0!important}
+html.io-fade .beam{transition:opacity .9s ease-out}
+html.io-fade .under,html.io-fade .proj{transition:opacity 2.4s ease-in-out}
 @keyframes ioon{0%{opacity:0;filter:brightness(3)}12%{opacity:1;filter:brightness(2.4)}22%{opacity:.25}34%{opacity:1;filter:brightness(1.7)}100%{opacity:1;filter:brightness(1)}}
 html.io-tvon .tvclip,html.io-tvon .tvclip-p{animation:ioon .55s ease-out both}
 html.io-scron video[data-src*="93bbeaf7670b"]{animation:ioon .5s ease-out both}

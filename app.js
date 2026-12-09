@@ -1,6 +1,8 @@
 /* Page changes without a full reload, so the music carries on. Every page is still a real file and opens on its own. */
 (function () {
   var home = null, first = true;
+  var stopScroll = function (e) { if (e.type === 'keydown') { if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].indexOf(e.key) < 0) return; } e.preventDefault(); };
+  function hold(on) { ['wheel', 'touchmove', 'keydown'].forEach(function (t) { if (on) window.addEventListener(t, stopScroll, { passive: false }); else window.removeEventListener(t, stopScroll, { passive: false }); }); }
 
   /* Opening of the home page, all of it rendered light. In the dark a low light travels round the case and catches one edge of the frame;
      then the tubes come on one at a time, each lighting only what it really reaches. It doubles as the loading screen: the travelling
@@ -14,7 +16,7 @@
     var wrap = document.createElement('div'); wrap.id = 'intro';
     var dark = document.createElement('div'); dark.className = 'intro-dark'; wrap.appendChild(dark);
     var stage = document.createElement('div'); stage.className = 'intro-stage'; wrap.appendChild(stage);
-    root.classList.add('io-tv', 'io-scr', 'io-pj');
+    root.classList.add('io-tv', 'io-scr', 'io-pj', 'io-beam');
     var vid = document.createElement('video'); vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.preload = 'auto'; vid.src = 'assets/intro-' + key + '.mp4'; stage.appendChild(vid);
     var st = []; var left = N;
     for (var k = 1; k <= N; k++) { var im = new Image(); im.alt = ''; im.className = 'intro-st'; im.onload = im.onerror = function () { left--; }; im.src = 'assets/intro-' + key + '-' + (k < 10 ? '0' : '') + k + '.jpg'; stage.appendChild(im); st.push(im); }
@@ -26,7 +28,7 @@
     document.body.appendChild(wrap); lay(); window.addEventListener('resize', lay);
     /* the case moves as fonts and pictures arrive, so keep following it for as long as the opening lasts */
     var follow = setInterval(lay, 60); if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
-    var lock = root.style.overflow; root.style.overflow = 'hidden'; root.classList.remove('intro');
+    hold(true); root.classList.remove('intro');
     var img = box.querySelector('img'); var loaded = function () { return left <= 0 && (!img || (img.complete && img.naturalWidth > 0)) && document.readyState === 'complete'; };
     var t0 = performance.now(); var rounds = 0, gone = false;
     var tubes = function () {
@@ -52,14 +54,18 @@
       root.classList.add('io-tvon'); root.classList.remove('io-tv');
       setTimeout(function () { root.classList.add('io-scron'); root.classList.remove('io-scr'); }, 650);
       setTimeout(function () {
-        root.classList.add('io-fade'); void box.offsetWidth; root.classList.remove('io-pj');
-        dark.style.transition = 'box-shadow 1.9s ease-in-out'; dark.style.boxShadow = '0 0 0 300vmax rgba(0,0,0,0)'; wrap.style.pointerEvents = 'none';
-        setTimeout(finish, 2300);
+        /* the projector comes on first: its beam falls, and only then do the pictures rise in it */
+        root.classList.add('io-fade'); void box.offsetWidth; root.classList.remove('io-beam');
+        setTimeout(function () {
+          root.classList.remove('io-pj');
+          dark.style.transition = 'box-shadow 2.2s ease-in-out'; dark.style.boxShadow = '0 0 0 300vmax rgba(0,0,0,0)'; wrap.style.pointerEvents = 'none';
+          setTimeout(finish, 2700);
+        }, 1100);
       }, 1550);
     };
     var finish = function () {
-      wrap.remove(); root.style.overflow = lock; window.removeEventListener('resize', lay); clearInterval(follow);
-      root.classList.remove('io-fade', 'io-tvon', 'io-scron', 'io-tv', 'io-scr', 'io-pj');
+      wrap.remove(); hold(false); window.removeEventListener('resize', lay); clearInterval(follow);
+      root.classList.remove('io-fade', 'io-tvon', 'io-scron', 'io-tv', 'io-scr', 'io-pj', 'io-beam');
     };
     vid.addEventListener('ended', function () { rounds++; if (loaded() || performance.now() - t0 > 12000) tubes(); else { vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(tubes); } });
     vid.addEventListener('error', function () { setTimeout(tubes, 300); });
@@ -147,10 +153,10 @@
     });
     var shell = document.getElementById('shell'); var hole = document.createElement('div'); hole.id = 'fx';
     hole.style.cssText = 'position:fixed;z-index:90;pointer-events:all;left:' + o.left + 'px;top:' + o.top + 'px;width:' + o.width + 'px;height:' + o.height + 'px;box-shadow:0 0 0 300vmax rgba(0,0,0,0);transition:transform .85s cubic-bezier(.6,0,.2,1),box-shadow .85s cubic-bezier(.5,0,.4,1)';
-    document.body.appendChild(hole); document.documentElement.style.overflow = 'hidden';
+    document.body.appendChild(hole); hold(true);
     shell.style.transformOrigin = (o.left + o.width / 2 + scrollX) + 'px ' + (o.top + o.height / 2 + scrollY) + 'px';
     shell.style.transition = 'transform .85s cubic-bezier(.6,0,.2,1)';
-    var done = function () { var f = document.getElementById('fx'); if (f) f.remove(); var c = document.getElementById('fxc'); if (c) c.remove(); document.documentElement.style.overflow = ''; busy = false; };
+    var done = function () { var f = document.getElementById('fx'); if (f) f.remove(); var c = document.getElementById('fxc'); if (c) c.remove(); hold(false); busy = false; };
     new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(function () {
       var tf = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
       shell.style.transform = tf; hole.style.transform = tf; hole.style.boxShadow = '0 0 0 300vmax rgba(0,0,0,1)';
@@ -189,7 +195,7 @@
         var grow = Math.max(vw, vh) * 2.6 / Math.max(60, Math.min(h.width, h.height));
         hole.style.transition = 'transform 1.05s cubic-bezier(.5,0,.7,.4),box-shadow 1.05s ease-in';
         hole.style.transform = 'scale(' + grow + ')'; hole.style.boxShadow = '0 0 ' + Math.round(60 / grow * 6) + 'px 300vmax rgba(0,0,0,1)';
-        return wait(1080).then(function () { var f = document.getElementById('fx'); if (f) f.remove(); document.documentElement.style.overflow = ''; busy = false; });
+        return wait(1080).then(function () { var f = document.getElementById('fx'); if (f) f.remove(); hold(false); busy = false; });
       });
     }).catch(function () { delete cache[clean]; location.href = url; });
   }
