@@ -18,11 +18,11 @@
     var stage = document.createElement('div'); stage.className = 'intro-stage'; wrap.appendChild(stage);
     root.classList.add('io-tv', 'io-scr', 'io-pj', 'io-beam');
     var vid = document.createElement('video'); vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.preload = 'auto'; vid.src = 'assets/intro-' + key + '.mp4'; stage.appendChild(vid);
-    var st = []; var left = N;
-    for (var k = 1; k <= N; k++) { var im = new Image(); im.alt = ''; im.className = 'intro-st'; im.onload = im.onerror = function () { left--; }; im.src = 'assets/intro-' + key + '-' + (k < 10 ? '0' : '') + k + '.jpg'; stage.appendChild(im); st.push(im); }
-    var tsrc = box.querySelector('.tint-' + key); var tint = document.createElement('div'); tint.className = 'intro-tint';
-    if (tsrc) { var cs = getComputedStyle(tsrc); tint.style.backgroundColor = cs.backgroundColor; tint.style.webkitMaskImage = cs.webkitMaskImage || cs.maskImage; tint.style.maskImage = cs.maskImage || cs.webkitMaskImage; }
-    stage.appendChild(tint);
+    /* the light maps go over the real page, inside the case: everything in it, lettering and record included, is lit as its surroundings are */
+    var real = box.querySelector('.stage') || box; var lm = document.createElement('div'); lm.className = 'io-lm';
+    var st = []; var left = N - 1;
+    for (var k = 1; k < N; k++) { var im = new Image(); im.alt = ''; im.onload = im.onerror = function () { left--; }; im.src = 'assets/intro-' + key + '-' + (k < 10 ? '0' : '') + k + '.jpg'; lm.appendChild(im); st.push(im); }
+    real.appendChild(lm);
     var lay = function () { var r = box.getBoundingClientRect(); stage.style.left = r.left + 'px'; stage.style.top = r.top + 'px'; stage.style.width = r.width + 'px'; stage.style.height = r.height + 'px';
       var m = r.width / (land ? 53.64 : 23.22) * .78; dark.style.left = (r.left + m) + 'px'; dark.style.top = (r.top + m) + 'px'; dark.style.width = (r.width - 2 * m) + 'px'; dark.style.height = (r.height - 2 * m) + 'px'; };
     document.body.appendChild(wrap); lay(); window.addEventListener('resize', lay);
@@ -33,24 +33,22 @@
     var t0 = performance.now(); var rounds = 0, gone = false;
     var tubes = function () {
       if (gone) return; gone = true; lay();
-      vid.style.opacity = '0'; try { vid.pause(); } catch (e) {}
-      if (tsrc) { tint.style.backgroundColor = getComputedStyle(tsrc).backgroundColor; }
-      tint.style.opacity = '1';
-      /* rhythm: the tube over the painting catches first, stutters, holds; the rest follow faster and faster */
-      var gaps = land ? [560, 880, 600, 450, 340, 250, 190, 145, 115, 90] : [560, 880, 520, 330];
-      var show = function (k) { st[k].style.opacity = '1'; if (k > 0) st[k - 1].style.opacity = '0'; };
+      try { vid.pause(); } catch (e) {} stage.style.display = 'none';
+      /* rhythm: the tube over the painting catches first, stutters, holds a good while; then round the case faster and faster */
+      var gaps = land ? [560, 1200, 600, 450, 340, 250, 190, 145, 115, 90] : [560, 1200, 560, 360];
+      var show = function (k) { if (k >= N) { lm.remove(); return; } st[k - 1].style.opacity = '1'; if (k > 1) st[k - 2].style.opacity = '0'; };
       var k = 0; var step = function () {
         if (k >= N) { setTimeout(screens, 780); return; }
         setTimeout(function () {
-          if (k === 0) { st[0].style.opacity = '1'; setTimeout(function () { st[0].style.opacity = '0'; }, 70); setTimeout(function () { st[0].style.opacity = '.7'; }, 170); setTimeout(function () { st[0].style.opacity = '0'; }, 215); setTimeout(function () { st[0].style.opacity = '1'; k = 1; step(); }, 330); return; }
-          show(k); k++; step();
+          if (k === 0) { var f = st[0].style; f.opacity = '1'; setTimeout(function () { f.opacity = '0'; }, 70); setTimeout(function () { f.opacity = '.6'; }, 170); setTimeout(function () { f.opacity = '0'; }, 215); setTimeout(function () { f.opacity = '1'; k = 1; step(); }, 330); return; }
+          show(k + 1); k++; step();
         }, gaps[k]);
       };
       step();
     };
     /* the case is lit: hand over to the real page inside the frame, then the screens come on in turn and the projections last, slowly */
     var screens = function () {
-      stage.style.display = 'none';
+      lm.remove();
       root.classList.add('io-tvon'); root.classList.remove('io-tv');
       setTimeout(function () { root.classList.add('io-scron'); root.classList.remove('io-scr'); }, 650);
       setTimeout(function () {
@@ -64,7 +62,7 @@
       }, 1550);
     };
     var finish = function () {
-      wrap.remove(); hold(false); window.removeEventListener('resize', lay); clearInterval(follow);
+      wrap.remove(); lm.remove(); hold(false); window.removeEventListener('resize', lay); clearInterval(follow);
       root.classList.remove('io-fade', 'io-tvon', 'io-scron', 'io-tv', 'io-scr', 'io-pj', 'io-beam');
     };
     vid.addEventListener('ended', function () { rounds++; if (loaded() || performance.now() - t0 > 12000) tubes(); else { vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(tubes); } });
