@@ -24,6 +24,8 @@
     var lay = function () { var r = box.getBoundingClientRect(); stage.style.left = r.left + 'px'; stage.style.top = r.top + 'px'; stage.style.width = r.width + 'px'; stage.style.height = r.height + 'px';
       var m = r.width / (land ? 53.64 : 23.22) * .78; dark.style.left = (r.left + m) + 'px'; dark.style.top = (r.top + m) + 'px'; dark.style.width = (r.width - 2 * m) + 'px'; dark.style.height = (r.height - 2 * m) + 'px'; };
     document.body.appendChild(wrap); lay(); window.addEventListener('resize', lay);
+    /* the case moves as fonts and pictures arrive, so keep following it for as long as the opening lasts */
+    var follow = setInterval(lay, 60); if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
     var lock = root.style.overflow; root.style.overflow = 'hidden'; root.classList.remove('intro');
     var img = box.querySelector('img'); var loaded = function () { return left <= 0 && (!img || (img.complete && img.naturalWidth > 0)) && document.readyState === 'complete'; };
     var t0 = performance.now(); var rounds = 0, gone = false;
@@ -33,10 +35,10 @@
       if (tsrc) { tint.style.backgroundColor = getComputedStyle(tsrc).backgroundColor; }
       tint.style.opacity = '1';
       /* rhythm: the tube over the painting catches first, stutters, holds; the rest follow faster and faster */
-      var gaps = land ? [450, 700, 480, 360, 270, 200, 150, 115, 90, 70] : [450, 700, 420, 260];
+      var gaps = land ? [560, 880, 600, 450, 340, 250, 190, 145, 115, 90] : [560, 880, 520, 330];
       var show = function (k) { st[k].style.opacity = '1'; if (k > 0) st[k - 1].style.opacity = '0'; };
       var k = 0; var step = function () {
-        if (k >= N) { setTimeout(screens, 620); return; }
+        if (k >= N) { setTimeout(screens, 780); return; }
         setTimeout(function () {
           if (k === 0) { st[0].style.opacity = '1'; setTimeout(function () { st[0].style.opacity = '0'; }, 70); setTimeout(function () { st[0].style.opacity = '.7'; }, 170); setTimeout(function () { st[0].style.opacity = '0'; }, 215); setTimeout(function () { st[0].style.opacity = '1'; k = 1; step(); }, 330); return; }
           show(k); k++; step();
@@ -48,15 +50,15 @@
     var screens = function () {
       stage.style.display = 'none';
       root.classList.add('io-tvon'); root.classList.remove('io-tv');
-      setTimeout(function () { root.classList.add('io-scron'); root.classList.remove('io-scr'); }, 520);
+      setTimeout(function () { root.classList.add('io-scron'); root.classList.remove('io-scr'); }, 650);
       setTimeout(function () {
         root.classList.add('io-fade'); void box.offsetWidth; root.classList.remove('io-pj');
         dark.style.transition = 'box-shadow 1.9s ease-in-out'; dark.style.boxShadow = '0 0 0 300vmax rgba(0,0,0,0)'; wrap.style.pointerEvents = 'none';
         setTimeout(finish, 2300);
-      }, 1250);
+      }, 1550);
     };
     var finish = function () {
-      wrap.remove(); root.style.overflow = lock; window.removeEventListener('resize', lay);
+      wrap.remove(); root.style.overflow = lock; window.removeEventListener('resize', lay); clearInterval(follow);
       root.classList.remove('io-fade', 'io-tvon', 'io-scron', 'io-tv', 'io-scr', 'io-pj');
     };
     vid.addEventListener('ended', function () { rounds++; if (loaded() || performance.now() - t0 > 12000) tubes(); else { vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(tubes); } });
