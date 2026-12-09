@@ -35,10 +35,10 @@
       if (gone) return; gone = true; lay();
       try { vid.pause(); } catch (e) {} stage.style.display = 'none';
       /* rhythm: the tube over the painting catches first, stutters, holds a good while; then round the case faster and faster */
-      var gaps = land ? [560, 1200, 600, 450, 340, 250, 190, 145, 115, 90] : [560, 1200, 560, 360];
+      var gaps = land ? [300, 700, 340, 250, 185, 140, 105, 85, 70, 60] : [300, 700, 340, 230];
       var show = function (k) { if (k >= N) { lm.remove(); return; } st[k - 1].style.opacity = '1'; if (k > 1) st[k - 2].style.opacity = '0'; };
       var k = 0; var step = function () {
-        if (k >= N) { setTimeout(screens, 780); return; }
+        if (k >= N) { setTimeout(screens, 400); return; }
         setTimeout(function () {
           if (k === 0) { var f = st[0].style; f.opacity = '1'; setTimeout(function () { f.opacity = '0'; }, 70); setTimeout(function () { f.opacity = '.6'; }, 170); setTimeout(function () { f.opacity = '0'; }, 215); setTimeout(function () { f.opacity = '1'; k = 1; step(); }, 330); return; }
           show(k + 1); k++; step();
@@ -50,16 +50,16 @@
     var screens = function () {
       lm.remove();
       root.classList.add('io-tvon'); root.classList.remove('io-tv');
-      setTimeout(function () { root.classList.add('io-scron'); root.classList.remove('io-scr'); }, 650);
+      setTimeout(function () { root.classList.add('io-scron'); root.classList.remove('io-scr'); }, 380);
       setTimeout(function () {
         /* the projector comes on first: its beam falls, and only then do the pictures rise in it */
         root.classList.add('io-fade'); void box.offsetWidth; root.classList.remove('io-beam');
         setTimeout(function () {
           root.classList.remove('io-pj');
-          dark.style.transition = 'box-shadow 2.2s ease-in-out'; dark.style.boxShadow = '0 0 0 300vmax rgba(0,0,0,0)'; wrap.style.pointerEvents = 'none';
-          setTimeout(finish, 2700);
-        }, 1100);
-      }, 1550);
+          dark.style.transition = 'box-shadow 1.4s ease-in-out'; dark.style.boxShadow = '0 0 0 300vmax rgba(0,0,0,0)'; wrap.style.pointerEvents = 'none';
+          setTimeout(finish, 1800);
+        }, 600);
+      }, 850);
     };
     var finish = function () {
       wrap.remove(); lm.remove(); hold(false); window.removeEventListener('resize', lay); clearInterval(follow);
