@@ -12,14 +12,17 @@
     var land = box.classList.contains('case-l'); var key = land ? 'l' : 'p'; var N = (window.INTRO || {})[key];
     if (!N) { root.classList.remove('intro'); return; }
     var wrap = document.createElement('div'); wrap.id = 'intro';
+    var dark = document.createElement('div'); dark.className = 'intro-dark'; wrap.appendChild(dark);
     var stage = document.createElement('div'); stage.className = 'intro-stage'; wrap.appendChild(stage);
+    root.classList.add('io-tv', 'io-scr', 'io-pj');
     var vid = document.createElement('video'); vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.preload = 'auto'; vid.src = 'assets/intro-' + key + '.mp4'; stage.appendChild(vid);
     var st = []; var left = N;
     for (var k = 1; k <= N; k++) { var im = new Image(); im.alt = ''; im.className = 'intro-st'; im.onload = im.onerror = function () { left--; }; im.src = 'assets/intro-' + key + '-' + (k < 10 ? '0' : '') + k + '.jpg'; stage.appendChild(im); st.push(im); }
     var tsrc = box.querySelector('.tint-' + key); var tint = document.createElement('div'); tint.className = 'intro-tint';
     if (tsrc) { var cs = getComputedStyle(tsrc); tint.style.backgroundColor = cs.backgroundColor; tint.style.webkitMaskImage = cs.webkitMaskImage || cs.maskImage; tint.style.maskImage = cs.maskImage || cs.webkitMaskImage; }
     stage.appendChild(tint);
-    var lay = function () { var r = box.getBoundingClientRect(); stage.style.left = r.left + 'px'; stage.style.top = r.top + 'px'; stage.style.width = r.width + 'px'; stage.style.height = r.height + 'px'; };
+    var lay = function () { var r = box.getBoundingClientRect(); stage.style.left = r.left + 'px'; stage.style.top = r.top + 'px'; stage.style.width = r.width + 'px'; stage.style.height = r.height + 'px';
+      var m = r.width / (land ? 53.64 : 23.22) * .78; dark.style.left = (r.left + m) + 'px'; dark.style.top = (r.top + m) + 'px'; dark.style.width = (r.width - 2 * m) + 'px'; dark.style.height = (r.height - 2 * m) + 'px'; };
     document.body.appendChild(wrap); lay(); window.addEventListener('resize', lay);
     var lock = root.style.overflow; root.style.overflow = 'hidden'; root.classList.remove('intro');
     var img = box.querySelector('img'); var loaded = function () { return left <= 0 && (!img || (img.complete && img.naturalWidth > 0)) && document.readyState === 'complete'; };
@@ -29,16 +32,32 @@
       vid.style.opacity = '0'; try { vid.pause(); } catch (e) {}
       if (tsrc) { tint.style.backgroundColor = getComputedStyle(tsrc).backgroundColor; }
       tint.style.opacity = '1';
-      var k = 0; var gaps = land ? [420, 190, 170, 170, 170, 330, 170, 170, 170, 170] : [420, 260, 380, 260];
-      var step = function () {
-        if (k >= N) { setTimeout(finish, 320); return; }
-        setTimeout(function () { st[k].style.opacity = '1'; if (k > 0) st[k - 1].style.opacity = '0'; k++; step(); }, gaps[k]);
+      /* rhythm: the tube over the painting catches first, stutters, holds; the rest follow faster and faster */
+      var gaps = land ? [450, 700, 480, 360, 270, 200, 150, 115, 90, 70] : [450, 700, 420, 260];
+      var show = function (k) { st[k].style.opacity = '1'; if (k > 0) st[k - 1].style.opacity = '0'; };
+      var k = 0; var step = function () {
+        if (k >= N) { setTimeout(screens, 620); return; }
+        setTimeout(function () {
+          if (k === 0) { st[0].style.opacity = '1'; setTimeout(function () { st[0].style.opacity = '0'; }, 70); setTimeout(function () { st[0].style.opacity = '.7'; }, 170); setTimeout(function () { st[0].style.opacity = '0'; }, 215); setTimeout(function () { st[0].style.opacity = '1'; k = 1; step(); }, 330); return; }
+          show(k); k++; step();
+        }, gaps[k]);
       };
       step();
     };
+    /* the case is lit: hand over to the real page inside the frame, then the screens come on in turn and the projections last, slowly */
+    var screens = function () {
+      stage.style.display = 'none';
+      root.classList.add('io-tvon'); root.classList.remove('io-tv');
+      setTimeout(function () { root.classList.add('io-scron'); root.classList.remove('io-scr'); }, 520);
+      setTimeout(function () {
+        root.classList.add('io-fade'); void box.offsetWidth; root.classList.remove('io-pj');
+        dark.style.transition = 'box-shadow 1.9s ease-in-out'; dark.style.boxShadow = '0 0 0 300vmax rgba(0,0,0,0)'; wrap.style.pointerEvents = 'none';
+        setTimeout(finish, 2300);
+      }, 1250);
+    };
     var finish = function () {
-      wrap.style.transition = 'opacity .7s ease-out'; wrap.style.opacity = '0'; wrap.style.pointerEvents = 'none';
-      setTimeout(function () { wrap.remove(); root.style.overflow = lock; window.removeEventListener('resize', lay); }, 760);
+      wrap.remove(); root.style.overflow = lock; window.removeEventListener('resize', lay);
+      root.classList.remove('io-fade', 'io-tvon', 'io-scron', 'io-tv', 'io-scr', 'io-pj');
     };
     vid.addEventListener('ended', function () { rounds++; if (loaded() || performance.now() - t0 > 12000) tubes(); else { vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(tubes); } });
     vid.addEventListener('error', function () { setTimeout(tubes, 300); });

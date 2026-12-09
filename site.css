@@ -103,8 +103,16 @@ a.card:hover .pj{transform:translateY(-4px);filter:brightness(1.06)}
 
 /* opening: black, a low light travels round the frame, the tubes come on one by one */
 html.intro body::before{content:'';position:fixed;inset:0;background:#000;z-index:199}
-#intro{position:fixed;inset:0;background:#000;z-index:200;overflow:hidden}
-.intro-stage{position:absolute;isolation:isolate}
+#intro{position:fixed;inset:0;z-index:200;overflow:hidden}
+.intro-dark{position:absolute;box-shadow:0 0 0 300vmax #000}
+.intro-stage{position:absolute;isolation:isolate;background:#000}
 .intro-stage>video,.intro-stage>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
 .intro-st{opacity:0}
 .intro-tint{position:absolute;inset:0;mix-blend-mode:multiply;opacity:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+html.io-tv .tvclip,html.io-tv .tvclip-p{opacity:0}
+html.io-scr video[data-src*="93bbeaf7670b"]{opacity:0}
+html.io-pj .beam,html.io-pj .under,html.io-pj .proj,html.io-pj .ptip{opacity:0!important}
+html.io-fade .beam,html.io-fade .under,html.io-fade .proj{transition:opacity 2s ease-in-out}
+@keyframes ioon{0%{opacity:0;filter:brightness(3)}12%{opacity:1;filter:brightness(2.4)}22%{opacity:.25}34%{opacity:1;filter:brightness(1.7)}100%{opacity:1;filter:brightness(1)}}
+html.io-tvon .tvclip,html.io-tvon .tvclip-p{animation:ioon .55s ease-out both}
+html.io-scron video[data-src*="93bbeaf7670b"]{animation:ioon .5s ease-out both}
