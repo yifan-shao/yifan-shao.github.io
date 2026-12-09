@@ -101,10 +101,10 @@ a.card .pj{transition:transform .3s cubic-bezier(.2,.7,.2,1),filter .3s}
 a.card:hover .pj{transform:translateY(-4px);filter:brightness(1.06)}
 .page{isolation:isolate}
 
-/* opening: black, a light passes over the frame, the tubes stutter, then everything is on */
+/* opening: black, a low light travels round the frame, the tubes come on one by one */
 html.intro body::before{content:'';position:fixed;inset:0;background:#000;z-index:199}
-#intro-out,#intro-in,#intro-band,#intro-bloom{position:fixed;pointer-events:none}
-#intro-out{z-index:200;box-shadow:0 0 0 300vmax #000;pointer-events:all}
-#intro-in{z-index:201;background:#000}
-#intro-band{z-index:202;background:#000}
-#intro-bloom{z-index:203;mix-blend-mode:screen;opacity:0;background:linear-gradient(to bottom,rgba(255,255,255,.95),rgba(255,255,255,.28) 12%,transparent 34%,transparent 66%,rgba(255,255,255,.28) 88%,rgba(255,255,255,.95));filter:blur(5px)}
+#intro{position:fixed;inset:0;background:#000;z-index:200;overflow:hidden}
+.intro-stage{position:absolute;isolation:isolate}
+.intro-stage>video,.intro-stage>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+.intro-st{opacity:0}
+.intro-tint{position:absolute;inset:0;mix-blend-mode:multiply;opacity:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
