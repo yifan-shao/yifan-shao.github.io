@@ -202,7 +202,7 @@
     }).catch(function () { delete cache[clean]; location.href = url; });
   }
   /* two transitions on trial, chosen with ?fx=dark or ?fx=focus (?fx=off goes back to the plain dip) */
-  var FX = (function () { try { var q = new URLSearchParams(location.search).get('fx'); if (q) sessionStorage.setItem('fx', q); return sessionStorage.getItem('fx') || ''; } catch (e) { return ''; } })();
+  var FX = (function () { try { sessionStorage.removeItem('fx'); return new URLSearchParams(location.search).get('fx') || ''; } catch (e) { return ''; } })();
   function target(a) { var el = a; if (a.classList.contains('phit')) { for (var q = a.previousElementSibling; q; q = q.previousElementSibling) { if (q.classList.contains('proj')) { el = q; break; } } } return el.getBoundingClientRect(); }
   function land(k, url, txt, n) {
     if (n !== seq || !swap(txt, url, true)) { k.remove(); hold(false); busy = false; return; }
