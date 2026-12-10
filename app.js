@@ -237,12 +237,25 @@
     var W = innerWidth, H = innerHeight, x0 = o.left - p, y0 = o.top - p, x1 = o.right + p, y1 = o.bottom + p;
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="' + f / 2 + '"/></filter><path fill="#fff" fill-rule="evenodd" filter="url(#b)" d="M-200 -200H' + (W + 200) + 'V' + (H + 200) + 'H-200Z M' + x0 + ' ' + y0 + 'V' + y1 + 'H' + x1 + 'V' + y0 + 'Z"/></svg>';
     var m = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
-    var k = layer('-webkit-mask:' + m + ' 0 0/100% 100% no-repeat;mask:' + m + ' 0 0/100% 100% no-repeat;background:rgba(0,0,0,0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:background .5s ease-out,backdrop-filter .5s ease-out,-webkit-backdrop-filter .5s ease-out;');
-    nudge(o, 1.07, 600, 'cubic-bezier(.4,0,.2,1)');
-    void k.offsetWidth; k.style.background = 'rgba(0,0,0,.55)'; k.style.webkitBackdropFilter = k.style.backdropFilter = 'blur(10px)';
-    var blk = layer('background:#000;opacity:0;transition:opacity .2s ease-in;');
-    Promise.all([get(clean), wait(430)]).then(function (r) { blk.style.opacity = '1'; return wait(220).then(function () { k.remove(); return land(blk, url, r[0], n); }); })
-      .catch(function () { delete cache[clean]; location.href = url; });
+    var blur = function (el, px) { el.style.webkitBackdropFilter = el.style.backdropFilter = 'blur(' + px + 'px)'; };
+    /* the rest of the case falls out of focus; nothing gets darker */
+    var k = layer('-webkit-mask:' + m + ' 0 0/100% 100% no-repeat;mask:' + m + ' 0 0/100% 100% no-repeat;-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:backdrop-filter .4s ease-out,-webkit-backdrop-filter .4s ease-out;');
+    nudge(o, 1.07, 560, 'cubic-bezier(.4,0,.2,1)');
+    void k.offsetWidth; blur(k, 12);
+    /* then the chosen object goes soft too, under a faint haze the colour of the page, and the next page comes into focus */
+    var bg = getComputedStyle(document.body).backgroundColor || 'rgb(243,243,243)'; var veil = bg.replace(/^rgba?\(([^,]+,[^,]+,[^,)]+).*$/, 'rgba($1,');
+    var z = layer('background:' + veil + '0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:backdrop-filter .15s ease-in,-webkit-backdrop-filter .15s ease-in,background .15s ease-in;');
+    Promise.all([get(clean), wait(380)]).then(function (r) {
+      blur(z, 16); z.style.background = veil + '.55)';
+      return wait(160).then(function () {
+        if (n !== seq || !swap(r[0], url, true)) { k.remove(); z.remove(); hold(false); busy = false; return; }
+        var shell = document.getElementById('shell'); shell.style.transition = 'none'; shell.style.transform = ''; shell.style.transformOrigin = '';
+        k.remove(); z.style.pointerEvents = 'none';
+        z.style.transition = 'backdrop-filter .42s cubic-bezier(.2,0,.2,1),-webkit-backdrop-filter .42s cubic-bezier(.2,0,.2,1),background .32s ease-out';
+        void z.offsetWidth; blur(z, 0); z.style.background = veil + '0)';
+        return wait(440).then(function () { z.remove(); hold(false); busy = false; });
+      });
+    }).catch(function () { delete cache[clean]; location.href = url; });
   }
   function dip(url) {
     var n = ++seq; var clean = url.split('#')[0]; busy = true;
