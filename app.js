@@ -232,35 +232,57 @@
     var all = layer('');
     var shell = document.getElementById('shell');
     shell.style.transition = 'none'; shell.style.transformOrigin = (cx + scrollX) + 'px ' + (cy + scrollY) + 'px';
-    var T = 1100, HALF = T / 2, B = 26, Z = 1.07, Z0 = .97, VE = .3;
+    var T = 1100, HALF = T / 2, B = 32, Z = 1.07, Z0 = .97, VE = .12, C0 = .36 * T, C1 = .64 * T;
     /* blur is seen roughly on a log scale, so it grows exponentially in pixels to look even to the eye */
     var KP = 4.2, seen = function (x) { x = Math.max(0, Math.min(1, x)); return (Math.pow(2, KP * x) - 1) / (Math.pow(2, KP) - 1); };
     var tri = function (t) { return t < HALF ? t / HALF : Math.max(0, 1 - (t - HALF) / HALF); };
-    var txt = null, swapped = false, t0 = performance.now(), paused = 0, pauseAt = 0;
+    var txt = null, swapped = false, ghost = null, t0 = performance.now(), paused = 0, pauseAt = 0;
     get(clean).then(function (r) { txt = r; }, function () { delete cache[clean]; location.href = url; });
-    var done = function () { ring.remove(); all.remove(); shell.style.transform = ''; shell.style.transformOrigin = ''; hold(false); busy = false; };
+    var done = function () { ring.remove(); all.remove(); if (ghost) ghost.remove(); shell.style.transform = ''; shell.style.transformOrigin = ''; hold(false); busy = false; };
+    /* a still copy of the page being left, laid exactly over it, so the two can dissolve into each other */
+    var still = function () {
+      var w = document.createElement('div'); w.className = 'fx-ghost';
+      w.style.cssText = 'position:fixed;inset:0;z-index:80;overflow:hidden;pointer-events:none;background:' + bg;
+      var c = shell.cloneNode(true); c.removeAttribute('id');
+      c.style.position = 'absolute'; c.style.left = shell.offsetLeft - scrollX + 'px'; c.style.top = shell.offsetTop - scrollY + 'px'; c.style.width = shell.offsetWidth + 'px'; c.style.margin = '0';
+      var src = shell.querySelectorAll('video'), dst = c.querySelectorAll('video');
+      Array.prototype.forEach.call(dst, function (v, i) {
+        var o_ = src[i], cv = document.createElement('canvas');
+        try { cv.width = o_.videoWidth || 2; cv.height = o_.videoHeight || 2; cv.getContext('2d').drawImage(o_, 0, 0, cv.width, cv.height); } catch (e) {}
+        cv.className = v.className; var st = v.getAttribute('style'); if (st) cv.setAttribute('style', st);
+        cv.style.objectFit = getComputedStyle(o_).objectFit; v.parentNode.replaceChild(cv, v);
+      });
+      Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); });
+      w.appendChild(c); document.body.appendChild(w); return w;
+    };
     var frame = function (now) {
       if (n !== seq) { done(); return; }
       var t = now - t0 - paused;
-      if (!swapped && t >= HALF) {
-        if (txt === null) { if (!pauseAt) pauseAt = now; requestAnimationFrame(frame); return; }   /* wait at the softest point */
-        if (pauseAt) { paused += now - pauseAt; pauseAt = 0; t = HALF; }
-        swapped = true; ring.remove();
+      if (!swapped && t >= C0) {
+        if (txt === null) { if (!pauseAt) pauseAt = now; requestAnimationFrame(frame); return; }   /* wait, soft, for the next page */
+        if (pauseAt) { paused += now - pauseAt; pauseAt = 0; t = C0; }
+        ghost = still(); var gs = ghost.firstChild;
+        swapped = true;
         if (!swap(txt, url, true)) { done(); return; }
         shell = document.getElementById('shell'); shell.style.transition = 'none'; shell.style.transformOrigin = '50% ' + (scrollY + innerHeight / 2) + 'px';
+        ghost.gs = gs;
       }
-      var k = tri(Math.min(t, T));
-      if (!swapped) {
-        var u = t / HALF;
-        blur(ring, B * seen(u));                                 /* the surroundings soften from the start */
-        blur(all, B * seen((u - .45) / .55));                    /* the object follows and meets them at the middle */
-        shell.style.transform = ring.style.transform = 'scale(' + (1 + (Z - 1) * u) + ')';
-      } else {
-        var v = Math.min(1, (t - HALF) / HALF);
-        blur(all, B * seen(1 - v));
-        shell.style.transform = 'scale(' + (Z0 + (1 - Z0) * v) + ')';
+      var u = Math.min(t, HALF) / HALF, v = Math.max(0, Math.min(1, (t - HALF) / HALF));
+      /* the surroundings soften from the start; the object follows and meets them at the middle; then everything clears */
+      if (t < HALF) {
+        var bo = B * seen((u - .25) / .75), bs = B * seen(u);          /* blurs stack like squares, so the ring only adds what is missing */
+        blur(all, bo); blur(ring, Math.sqrt(Math.max(0, bs * bs - bo * bo)));
       }
-      all.style.background = veil + (VE * Math.max(0, (k - .5) / .5)).toFixed(3) + ')';
+      else { if (ring.parentNode) ring.remove(); blur(all, B * seen(1 - v)); }
+      var zOld = 1 + (Z - 1) * (t / HALF);                          /* the camera keeps moving in, through the change */
+      if (!swapped) shell.style.transform = ring.style.transform = 'scale(' + zOld + ')';
+      else {
+        ghost.gs.style.transform = 'scale(' + zOld + ')'; ring.style.transform = 'scale(' + zOld + ')';
+        var x = Math.min(1, (t - C0) / (C1 - C0)); ghost.style.opacity = (1 - x * x * (3 - 2 * x)).toFixed(3);
+        shell.style.transform = 'scale(' + (Z0 + (1 - Z0) * Math.max(0, (t - C0) / (T - C0))) + ')';
+        if (x >= 1 && ghost.parentNode) ghost.remove();
+      }
+      all.style.background = veil + (VE * Math.max(0, (tri(Math.min(t, T)) - .5) / .5)).toFixed(3) + ')';
       if (t < T) requestAnimationFrame(frame); else done();
     };
     requestAnimationFrame(frame);
