@@ -224,28 +224,44 @@
     var W = innerWidth, H = innerHeight, x0 = o.left - p, y0 = o.top - p, x1 = o.right + p, y1 = o.bottom + p;
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="' + f / 2 + '"/></filter><path fill="#fff" fill-rule="evenodd" filter="url(#b)" d="M-200 -200H' + (W + 200) + 'V' + (H + 200) + 'H-200Z M' + x0 + ' ' + y0 + 'V' + y1 + 'H' + x1 + 'V' + y0 + 'Z"/></svg>';
     var m = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
-    var blur = function (el, px) { el.style.webkitBackdropFilter = el.style.backdropFilter = 'blur(' + px + 'px)'; };
-    /* the rest of the case falls out of focus; nothing gets darker */
-    var k = layer('-webkit-mask:' + m + ' 0 0/100% 100% no-repeat;mask:' + m + ' 0 0/100% 100% no-repeat;-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:backdrop-filter .4s ease-out,-webkit-backdrop-filter .4s ease-out;');
-    /* the sharp area hugs the object and grows with it as the camera moves in */
-    k.style.transformOrigin = (o.left + o.width / 2) + 'px ' + (o.top + o.height / 2) + 'px';
-    k.style.transition += ',transform 560ms cubic-bezier(.4,0,.2,1)';
-    nudge(o, 1.07, 560, 'cubic-bezier(.4,0,.2,1)');
-    void k.offsetWidth; blur(k, 12); k.style.transform = 'scale(1.07)';
-    /* then the chosen object goes soft too, under a faint haze the colour of the page, and the next page comes into focus */
+    var cx = o.left + o.width / 2, cy = o.top + o.height / 2;
+    var blur = function (el, px) { el.style.webkitBackdropFilter = el.style.backdropFilter = 'blur(' + px.toFixed(2) + 'px)'; };
+    /* one timeline drives everything at an even rate: focus goes soft and comes back, the camera keeps moving forward */
+    var ring = layer('-webkit-mask:' + m + ' 0 0/100% 100% no-repeat;mask:' + m + ' 0 0/100% 100% no-repeat;transform-origin:' + cx + 'px ' + cy + 'px;');
     var bg = getComputedStyle(document.body).backgroundColor || 'rgb(243,243,243)'; var veil = bg.replace(/^rgba?\(([^,]+,[^,]+,[^,)]+).*$/, 'rgba($1,');
-    var z = layer('background:' + veil + '0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:backdrop-filter .15s ease-in,-webkit-backdrop-filter .15s ease-in,background .15s ease-in;');
-    Promise.all([get(clean), wait(380)]).then(function (r) {
-      blur(z, 16); z.style.background = veil + '.55)';
-      return wait(160).then(function () {
-        if (n !== seq || !swap(r[0], url, true)) { k.remove(); z.remove(); hold(false); busy = false; return; }
-        var shell = document.getElementById('shell'); shell.style.transition = 'none'; shell.style.transform = ''; shell.style.transformOrigin = '';
-        k.remove(); z.style.pointerEvents = 'none';
-        z.style.transition = 'backdrop-filter .42s cubic-bezier(.2,0,.2,1),-webkit-backdrop-filter .42s cubic-bezier(.2,0,.2,1),background .32s ease-out';
-        void z.offsetWidth; blur(z, 0); z.style.background = veil + '0)';
-        return wait(440).then(function () { z.remove(); hold(false); busy = false; });
-      });
-    }).catch(function () { delete cache[clean]; location.href = url; });
+    var all = layer('');
+    var shell = document.getElementById('shell');
+    shell.style.transition = 'none'; shell.style.transformOrigin = (cx + scrollX) + 'px ' + (cy + scrollY) + 'px';
+    var T = 1100, HALF = T / 2, B = 26, Z = 1.07, Z0 = .97, VE = .3;
+    var tri = function (t) { return t < HALF ? t / HALF : Math.max(0, 1 - (t - HALF) / HALF); };
+    var txt = null, swapped = false, t0 = performance.now(), paused = 0, pauseAt = 0;
+    get(clean).then(function (r) { txt = r; }, function () { delete cache[clean]; location.href = url; });
+    var done = function () { ring.remove(); all.remove(); shell.style.transform = ''; shell.style.transformOrigin = ''; hold(false); busy = false; };
+    var frame = function (now) {
+      if (n !== seq) { done(); return; }
+      var t = now - t0 - paused;
+      if (!swapped && t >= HALF) {
+        if (txt === null) { if (!pauseAt) pauseAt = now; requestAnimationFrame(frame); return; }   /* wait at the softest point */
+        if (pauseAt) { paused += now - pauseAt; pauseAt = 0; t = HALF; }
+        swapped = true; ring.remove();
+        if (!swap(txt, url, true)) { done(); return; }
+        shell = document.getElementById('shell'); shell.style.transition = 'none'; shell.style.transformOrigin = '50% ' + (scrollY + innerHeight / 2) + 'px';
+      }
+      var k = tri(Math.min(t, T));
+      if (!swapped) {
+        var u = t / HALF;
+        blur(ring, B * u);                                       /* the surroundings soften from the start */
+        blur(all, B * Math.max(0, (u - .45) / .55));             /* the object follows and meets them at the middle */
+        shell.style.transform = ring.style.transform = 'scale(' + (1 + (Z - 1) * u) + ')';
+      } else {
+        var v = Math.min(1, (t - HALF) / HALF);
+        blur(all, B * (1 - v));
+        shell.style.transform = 'scale(' + (Z0 + (1 - Z0) * v) + ')';
+      }
+      all.style.background = veil + (VE * Math.max(0, (k - .5) / .5)).toFixed(3) + ')';
+      if (t < T) requestAnimationFrame(frame); else done();
+    };
+    requestAnimationFrame(frame);
   }
   function dip(url) {
     var n = ++seq; var clean = url.split('#')[0]; busy = true;
