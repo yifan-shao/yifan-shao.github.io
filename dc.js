@@ -13,6 +13,15 @@
       var inst = new C(props); if (!inst.props) inst.props = props || {}; if (!inst.state) inst.state = {};
       var tpl = (host || document).querySelector('template#dc') || document.getElementById('dc'); var frag = tpl.content.cloneNode(true);
       var kids = Array.prototype.slice.call(frag.childNodes);
+      /* the page carries a wide and a narrow case; only the one on screen fetches its pictures, the other waits until the window changes */
+      var narrow = window.matchMedia ? window.matchMedia('(max-width:760px)') : null;
+      var idle = frag.querySelector(narrow && narrow.matches ? '.case-l' : '.case-p');
+      if (idle && narrow) {
+        var lazy = [];
+        Array.prototype.forEach.call(idle.querySelectorAll('img[src],video[poster]'), function (e) { var a = e.tagName === 'IMG' ? 'src' : 'poster'; var v = e.getAttribute(a); if (v.indexOf('{{') >= 0) return; e.setAttribute('data-lz-' + a, v); e.removeAttribute(a); lazy.push(e); });
+        var wake_ = function () { lazy.forEach(function (e) { ['src', 'poster'].forEach(function (a) { var v = e.getAttribute('data-lz-' + a); if (v) { e.setAttribute(a, v); e.removeAttribute('data-lz-' + a); } }); }); lazy = []; if (narrow.removeEventListener) narrow.removeEventListener('change', wake_); };
+        if (narrow.addEventListener) narrow.addEventListener('change', wake_);
+      }
       var binds = [], refs = [];
       var walker = document.createTreeWalker(frag, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
       var n;

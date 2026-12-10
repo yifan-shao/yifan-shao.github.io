@@ -6,7 +6,7 @@
 
   /* Opening of the home page, all of it rendered light. In the dark a low light travels round the case and catches one edge of the frame;
      then the tubes come on one at a time, each lighting only what it really reaches. It doubles as the loading screen: the travelling
-     light repeats until everything has arrived, and always goes round once. */
+     light passes again until everything has arrived, and always passes at least once. */
   function intro() {
     var root = document.documentElement;
     var box = null; Array.prototype.forEach.call(document.querySelectorAll('.case-l,.case-p'), function (c) { if (c.offsetParent !== null) box = c; });
@@ -65,7 +65,11 @@
       wrap.remove(); lm.remove(); hold(false); window.removeEventListener('resize', lay); clearInterval(follow);
       root.classList.remove('io-fade', 'io-tvon', 'io-scron', 'io-tv', 'io-scr', 'io-pj', 'io-beam');
     };
-    vid.addEventListener('ended', function () { rounds++; if (loaded() || performance.now() - t0 > 12000) tubes(); else { vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(tubes); } });
+    /* the clip is two passes of light, one over the left and top, one over the right and bottom; once everything has arrived the tubes come on as soon as the pass under way ends */
+    var ends = [1.5, 3.3], last = 0;
+    var watch = function () { if (gone) return; var t = vid.currentTime; for (var i = 0; i < ends.length; i++) if (last < ends[i] && t >= ends[i] && (loaded() || performance.now() - t0 > 12000)) { try { vid.pause(); } catch (e) {} tubes(); return; } last = t; requestAnimationFrame(watch); };
+    requestAnimationFrame(watch);
+    vid.addEventListener('ended', function () { rounds++; if (loaded() || performance.now() - t0 > 12000) tubes(); else { last = 0; vid.currentTime = 0; var p = vid.play(); if (p && p.catch) p.catch(tubes); } });
     vid.addEventListener('error', function () { setTimeout(tubes, 300); });
     var p = vid.play(); if (p && p.catch) p.catch(function () { setTimeout(tubes, 300); });
     setTimeout(function () { if (!gone && rounds === 0 && vid.currentTime === 0) tubes(); }, 5000);
