@@ -232,21 +232,25 @@
     var all = layer('');
     var shell = document.getElementById('shell');
     shell.style.transition = 'none'; shell.style.transformOrigin = (cx + scrollX) + 'px ' + (cy + scrollY) + 'px';
-    var T = 1100, HALF = T / 2, B = 32, Z = 1.03, Z0 = .99, VE = 0, C0 = .12 * T, C1 = .88 * T;
+    var T = 1100, HALF = T / 2, B = 32, Z = 1.035, Z0 = .988, VE = 0, C0 = .2 * T, C1 = .8 * T;
     /* blur is seen roughly on a log scale, so it grows exponentially in pixels to look even to the eye */
     var KP = 4.2, seen = function (x) { x = Math.max(0, Math.min(1, x)); return (Math.pow(2, KP * x) - 1) / (Math.pow(2, KP) - 1); };
     /* rounded at the top: part even, part eased, so the softest moment is not a sharp turn */
-    var arc = function (x) { x = Math.max(0, Math.min(1, x)); return Math.sin(x * Math.PI / 2); };
+    var arc = function (x) { x = Math.max(0, Math.min(1, x)); return .3 * x + .7 * Math.sin(x * Math.PI / 2); };
     var tri = function (t) { return t < HALF ? t / HALF : Math.max(0, 1 - (t - HALF) / HALF); };
-    var txt = null, swapped = false, ghost = null, t0 = performance.now(), paused = 0, pauseAt = 0;
+    var txt = null, swapped = false, ghost = null, tt = null, ttWas = '', t0 = performance.now(), paused = 0, pauseAt = 0;
     get(clean).then(function (r) { txt = r; }, function () { delete cache[clean]; location.href = url; });
-    var done = function () { ring.remove(); all.remove(); if (ghost) ghost.remove(); shell.style.transform = ''; shell.style.transformOrigin = ''; hold(false); busy = false; };
+    var done = function () { ring.remove(); all.remove(); if (ghost) ghost.remove(); if (tt) tt.style.opacity = ttWas; shell.style.transform = ''; shell.style.transformOrigin = ''; hold(false); busy = false; };
     /* a still copy of the page being left, laid exactly over it, so the two can dissolve into each other */
     var still = function () {
       var w = document.createElement('div'); w.className = 'fx-ghost';
       w.style.cssText = 'position:fixed;inset:0;z-index:80;overflow:hidden;pointer-events:none;background:' + bg;
-      var c = shell.cloneNode(true); c.removeAttribute('id');
+      var c = shell.cloneNode(true);   /* ids stay: the layout hangs on them */
       c.style.position = 'absolute'; c.style.left = shell.offsetLeft - scrollX + 'px'; c.style.top = shell.offsetTop - scrollY + 'px'; c.style.width = shell.offsetWidth + 'px'; c.style.margin = '0';
+      /* the header is styled by which page is showing; freeze it as it looks now */
+      var hs = shell.querySelector('header'), hc = c.querySelector('header');
+      if (hs && hc) { var A_ = [hs].concat([].slice.call(hs.querySelectorAll('*'))), B_ = [hc].concat([].slice.call(hc.querySelectorAll('*')));
+        A_.forEach(function (e, i) { var cs = getComputedStyle(e), t = ''; for (var j = 0; j < cs.length; j++) t += cs[j] + ':' + cs.getPropertyValue(cs[j]) + ';'; if (B_[i]) B_[i].style.cssText = t; }); }
       var src = shell.querySelectorAll('video'), dst = c.querySelectorAll('video');
       Array.prototype.forEach.call(dst, function (v, i) {
         var o_ = src[i], cv = document.createElement('canvas');
@@ -254,7 +258,6 @@
         cv.className = v.className; var st = v.getAttribute('style'); if (st) cv.setAttribute('style', st);
         cv.style.objectFit = getComputedStyle(o_).objectFit; v.parentNode.replaceChild(cv, v);
       });
-      Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); });
       w.appendChild(c); document.body.appendChild(w); return w;
     };
     var frame = function (now) {
@@ -263,7 +266,7 @@
       if (!swapped && t >= C0) {
         if (txt === null) { if (!pauseAt) pauseAt = now; requestAnimationFrame(frame); return; }   /* wait, soft, for the next page */
         if (pauseAt) { paused += now - pauseAt; pauseAt = 0; t = C0; }
-        ghost = still(); var gs = ghost.firstChild;
+        ghost = still(); var gs = ghost.firstChild; tt = document.querySelector('.tt'); if (tt) { ttWas = tt.style.opacity; tt.style.opacity = '0'; }
         swapped = true;
         if (!swap(txt, url, true)) { done(); return; }
         shell = document.getElementById('shell'); shell.style.transition = 'none'; shell.style.transformOrigin = '50% ' + (scrollY + innerHeight / 2) + 'px';
@@ -280,7 +283,7 @@
       if (!swapped) shell.style.transform = ring.style.transform = 'scale(' + zOld + ')';
       else {
         ghost.gs.style.transform = 'scale(' + zOld + ')'; ring.style.transform = 'scale(' + zOld + ')';
-        var x = Math.min(1, (t - C0) / (C1 - C0)); ghost.style.opacity = (1 - x).toFixed(3);
+        var x = Math.min(1, (t - C0) / (C1 - C0)); ghost.style.opacity = (1 - x).toFixed(3); if (tt) tt.style.opacity = x.toFixed(3);
         shell.style.transform = 'scale(' + (Z0 + (1 - Z0) * Math.max(0, (t - C0) / (T - C0))) + ')';
         if (x >= 1 && ghost.parentNode) ghost.remove();
       }
