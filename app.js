@@ -88,6 +88,7 @@
     });
     if (page === 'home' && window.HomeComponent) { home = DC.mount(window.HomeComponent, { felt: '#d7dddb' }, v); setTimeout(function () { ['research.html', 'systems.html', 'theatre.html', 'purples.html', '2-0-2-1.html', 'about.html'].forEach(function (p) { get(new URL(p, location.href).pathname).catch(function () {}); }); }, 1200); }
     wake();
+    if (page === 'home' && FX === 'lights') setTimeout(preOff, first ? 9000 : 800);
     if (page === 'home' && first) intro();
     first = false;
     document.documentElement.classList.remove('intro-wait');
@@ -260,6 +261,58 @@
       });
     }).catch(function () { delete cache[clean]; location.href = url; });
   }
+  /* 3. lights out: the tubes go out quickly one after another, the one that lights the chosen object last; a screen outlives them all.
+     Then, in the dark, a light from the front opens onto the next page. */
+  var OFFN = {"l": 10, "p": 4};
+  function caseBox() { var b = null; Array.prototype.forEach.call(document.querySelectorAll('.case-l,.case-p'), function (c) { if (c.offsetParent !== null) b = c; }); return b; }
+  var offPre = {};
+  function preOff() {
+    var box = caseBox(); if (!box) return; var key = box.classList.contains('case-l') ? 'l' : 'p';
+    ['research', 'systems', 'theatre', 'purples', '2-0-2-1', 'about'].forEach(function (slug) { for (var k = 1; k < OFFN[key]; k++) { var u = 'assets/off-' + key + '-' + slug + '-' + (k < 10 ? '0' : '') + k + '.jpg'; if (!offPre[u]) { offPre[u] = new Image(); offPre[u].src = u; } } });
+  }
+  function lights(a, url) {
+    var box = caseBox(); if (!box) { dip(url); return; }
+    var n = ++seq; var clean = url.split('#')[0]; busy = true; hold(true);
+    var key = box.classList.contains('case-l') ? 'l' : 'p'; var N = OFFN[key];
+    var slug = clean.split('/').pop().replace('.html', ''); var glow = slug !== 'about';
+    var o = target(a); var stage = box.querySelector('.stage') || box; var S = stage.getBoundingClientRect();
+    /* the tubes, as light maps over the real case */
+    var lm = document.createElement('div'); lm.className = 'io-lm'; lm.style.background = '#fff'; var maps = [];
+    for (var k = 1; k < N; k++) { var im = new Image(); im.alt = ''; im.src = 'assets/off-' + key + '-' + slug + '-' + (k < 10 ? '0' : '') + k + '.jpg'; lm.appendChild(im); maps[k] = im; }
+    /* a screen gives its own light: keep its patch untouched by the maps */
+    var keep = null;
+    if (glow) { keep = document.createElement('div'); keep.style.cssText = 'position:absolute;background:#fff;z-index:2;filter:blur(3px);transition:opacity .16s ease-in;left:' + (o.left - S.left) + 'px;top:' + (o.top - S.top) + 'px;width:' + o.width + 'px;height:' + o.height + 'px'; lm.appendChild(keep); }
+    stage.appendChild(lm);
+    /* the rest of the page goes dark with the case */
+    var R = box.getBoundingClientRect(); var mm = R.width / (key === 'l' ? 53.64 : 23.22) * .78;
+    var sur = layer('pointer-events:all;'); sur.style.inset = 'auto'; sur.style.left = (R.left + mm) + 'px'; sur.style.top = (R.top + mm) + 'px'; sur.style.width = (R.width - 2 * mm) + 'px'; sur.style.height = (R.height - 2 * mm) + 'px';
+    sur.style.boxShadow = '0 0 0 300vmax rgba(0,0,0,0)'; sur.style.transition = 'box-shadow .32s ease-in'; void sur.offsetWidth; sur.style.boxShadow = '0 0 0 300vmax rgba(0,0,0,1)';
+    /* the other screens and projections go off at once */
+    var off = [];
+    Array.prototype.forEach.call(stage.querySelectorAll('video,.beam'), function (v) { var r = v.getBoundingClientRect(); var cx = r.left + r.width / 2, cy = r.top + r.height / 2; if (glow && cx > o.left && cx < o.right && cy > o.top && cy < o.bottom) return; off.push([v, v.style.transition, v.style.opacity]); v.style.transition = 'opacity .14s linear'; v.style.opacity = '0'; });
+    var gap = key === 'l' ? 52 : 95, t = 60;
+    var show = function (k) { maps.forEach(function (m, i) { if (m) m.style.opacity = i === k ? '1' : '0'; }); if (!k) lm.style.background = '#000'; };
+    for (var i = 1; i < N; i++) (function (k) { setTimeout(function () { show(k); }, t); })(N - i), t += gap;
+    t += 220;                                                        /* the last tube holds a moment */
+    setTimeout(function () { show(0); }, t);
+    if (glow) { t += 260; setTimeout(function () { keep.style.opacity = '0'; }, t); t += 160; }
+    t += 170;                                                        /* a breath of full dark */
+    var blk = layer('background:#000;opacity:0;');
+    Promise.all([get(clean), wait(t)]).then(function (r) {
+      blk.style.opacity = '1';
+      lm.remove(); sur.remove(); off.forEach(function (x) { x[0].style.transition = x[1]; x[0].style.opacity = x[2]; });
+      if (n !== seq || !swap(r[0], url, true)) { blk.remove(); hold(false); busy = false; return; }
+      /* a light from the front: it opens where the object was and floods the page */
+      var cx = o.left + o.width / 2, cy = o.top + o.height / 2; var far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) * 2;
+      var r0 = Math.max(o.width, o.height) * .35, t0 = performance.now(), D = 480;
+      return new Promise(function (res) {
+        var f = function (now) { var u = Math.min(1, (now - t0) / D); var e = u * u * (3 - 2 * u); var rad = r0 + (far - r0) * Math.pow(e, 1.6);
+          blk.style.background = 'radial-gradient(circle at ' + cx + 'px ' + cy + 'px, rgba(0,0,0,0) ' + (rad * .55) + 'px, rgba(0,0,0,' + (1 - e * .2) + ') ' + rad + 'px)';
+          if (u < 1) requestAnimationFrame(f); else res(); };
+        requestAnimationFrame(f);
+      }).then(function () { blk.remove(); hold(false); busy = false; });
+    }).catch(function () { delete cache[clean]; location.href = url; });
+  }
   function dip(url) {
     var n = ++seq; var clean = url.split('#')[0]; busy = true;
     var k = document.createElement('div'); k.id = 'fx';
@@ -282,7 +335,7 @@
     if (u.pathname === location.pathname) { window.scrollTo(0, 0); return; }
     if (busy) return;
     /* until the new transition is settled, objects in the case lead on through a plain dip to black */
-    if (isHome() && a.closest('#case') && a.offsetParent !== null) { var fx = FX === 'dark' ? dark : FX === 'focus' ? focus : null; if (fx) fx(a, u.pathname + u.search + u.hash); else dip(u.pathname + u.search + u.hash); return; }
+    if (isHome() && a.closest('#case') && a.offsetParent !== null) { var fx = FX === 'dark' ? dark : FX === 'focus' ? focus : FX === 'lights' ? lights : null; if (fx) fx(a, u.pathname + u.search + u.hash); else dip(u.pathname + u.search + u.hash); return; }
     go(u.pathname + u.search + u.hash, true);
   });
   window.addEventListener('popstate', function () { go(location.pathname + location.search, false); });
