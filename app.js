@@ -232,11 +232,11 @@
     var all = layer('');
     var shell = document.getElementById('shell');
     shell.style.transition = 'none'; shell.style.transformOrigin = (cx + scrollX) + 'px ' + (cy + scrollY) + 'px';
-    var T = 1100, HALF = T / 2, B = 32, Z = 1.035, Z0 = .988, VE = 0, C0 = .2 * T, C1 = .8 * T;
+    var T = 1100, HALF = T / 2, B = 32, Z = 1.04, Z0 = .985, VE = .12, C0 = .25 * T, C1 = .75 * T;
     /* blur is seen roughly on a log scale, so it grows exponentially in pixels to look even to the eye */
     var KP = 4.2, seen = function (x) { x = Math.max(0, Math.min(1, x)); return (Math.pow(2, KP * x) - 1) / (Math.pow(2, KP) - 1); };
     /* rounded at the top: part even, part eased, so the softest moment is not a sharp turn */
-    var arc = function (x) { x = Math.max(0, Math.min(1, x)); return .3 * x + .7 * Math.sin(x * Math.PI / 2); };
+    var arc = function (x) { x = Math.max(0, Math.min(1, x)); return .4 * x + .6 * Math.sin(x * Math.PI / 2); };
     var tri = function (t) { return t < HALF ? t / HALF : Math.max(0, 1 - (t - HALF) / HALF); };
     var txt = null, swapped = false, ghost = null, tt = null, ttWas = '', t0 = performance.now(), paused = 0, pauseAt = 0;
     get(clean).then(function (r) { txt = r; }, function () { delete cache[clean]; location.href = url; });
