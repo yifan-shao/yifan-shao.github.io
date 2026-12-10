@@ -232,9 +232,11 @@
     var all = layer('');
     var shell = document.getElementById('shell');
     shell.style.transition = 'none'; shell.style.transformOrigin = (cx + scrollX) + 'px ' + (cy + scrollY) + 'px';
-    var T = 1100, HALF = T / 2, B = 32, Z = 1.07, Z0 = .97, VE = .12, C0 = .36 * T, C1 = .64 * T;
+    var T = 1100, HALF = T / 2, B = 32, Z = 1.04, Z0 = .985, VE = .12, C0 = .25 * T, C1 = .75 * T;
     /* blur is seen roughly on a log scale, so it grows exponentially in pixels to look even to the eye */
     var KP = 4.2, seen = function (x) { x = Math.max(0, Math.min(1, x)); return (Math.pow(2, KP * x) - 1) / (Math.pow(2, KP) - 1); };
+    /* rounded at the top: part even, part eased, so the softest moment is not a sharp turn */
+    var arc = function (x) { x = Math.max(0, Math.min(1, x)); return .4 * x + .6 * Math.sin(x * Math.PI / 2); };
     var tri = function (t) { return t < HALF ? t / HALF : Math.max(0, 1 - (t - HALF) / HALF); };
     var txt = null, swapped = false, ghost = null, t0 = performance.now(), paused = 0, pauseAt = 0;
     get(clean).then(function (r) { txt = r; }, function () { delete cache[clean]; location.href = url; });
@@ -270,15 +272,15 @@
       var u = Math.min(t, HALF) / HALF, v = Math.max(0, Math.min(1, (t - HALF) / HALF));
       /* the surroundings soften from the start; the object follows and meets them at the middle; then everything clears */
       if (t < HALF) {
-        var bo = B * seen((u - .25) / .75), bs = B * seen(u);          /* blurs stack like squares, so the ring only adds what is missing */
+        var bo = B * seen(arc((u - .25) / .75)), bs = B * seen(arc(u));          /* blurs stack like squares, so the ring only adds what is missing */
         blur(all, bo); blur(ring, Math.sqrt(Math.max(0, bs * bs - bo * bo)));
       }
-      else { if (ring.parentNode) ring.remove(); blur(all, B * seen(1 - v)); }
-      var zOld = 1 + (Z - 1) * (t / HALF);                          /* the camera keeps moving in, through the change */
+      else { if (ring.parentNode) ring.remove(); blur(all, B * seen(arc(1 - v))); }
+      var zOld = 1 + (Z - 1) * (t / C1);                          /* the camera keeps moving in, through the change */
       if (!swapped) shell.style.transform = ring.style.transform = 'scale(' + zOld + ')';
       else {
         ghost.gs.style.transform = 'scale(' + zOld + ')'; ring.style.transform = 'scale(' + zOld + ')';
-        var x = Math.min(1, (t - C0) / (C1 - C0)); ghost.style.opacity = (1 - x * x * (3 - 2 * x)).toFixed(3);
+        var x = Math.min(1, (t - C0) / (C1 - C0)); ghost.style.opacity = (1 - x).toFixed(3);
         shell.style.transform = 'scale(' + (Z0 + (1 - Z0) * Math.max(0, (t - C0) / (T - C0))) + ')';
         if (x >= 1 && ghost.parentNode) ghost.remove();
       }
