@@ -201,6 +201,60 @@
       });
     }).catch(function () { delete cache[clean]; location.href = url; });
   }
+  /* two transitions on trial, chosen with ?fx=dark or ?fx=focus (?fx=off goes back to the plain dip) */
+  var FX = (function () { try { var q = new URLSearchParams(location.search).get('fx'); if (q) sessionStorage.setItem('fx', q); return sessionStorage.getItem('fx') || ''; } catch (e) { return ''; } })();
+  function target(a) { var el = a; if (a.classList.contains('phit')) { for (var q = a.previousElementSibling; q; q = q.previousElementSibling) { if (q.classList.contains('proj')) { el = q; break; } } } return el.getBoundingClientRect(); }
+  function land(k, url, txt, n) {
+    if (n !== seq || !swap(txt, url, true)) { k.remove(); hold(false); busy = false; return; }
+    var shell = document.getElementById('shell'); shell.style.transition = 'none'; shell.style.transform = ''; shell.style.transformOrigin = '';
+    Array.prototype.forEach.call(document.querySelectorAll('.fx-layer'), function (x) { if (x !== k) x.remove(); });
+    k.style.transition = 'opacity .4s ease-out'; k.style.pointerEvents = 'none'; void k.offsetWidth; k.style.opacity = '0';
+    return wait(420).then(function () { k.remove(); hold(false); busy = false; });
+  }
+  function nudge(o, sc, ms, ease) {
+    var shell = document.getElementById('shell');
+    shell.style.transformOrigin = (o.left + o.width / 2 + scrollX) + 'px ' + (o.top + o.height / 2 + scrollY) + 'px';
+    shell.style.transition = 'transform ' + ms + 'ms ' + ease; void shell.offsetWidth; shell.style.transform = 'scale(' + sc + ')';
+  }
+  function layer(css) { var d = document.createElement('div'); d.className = 'fx-layer'; d.style.cssText = 'position:fixed;inset:0;z-index:90;pointer-events:all;' + css; document.body.appendChild(d); return d; }
+  /* 1. blackout: the case lights go out in three banks, a single light stays on what was chosen, then that goes too */
+  function dark(a, url) {
+    var n = ++seq; var clean = url.split('#')[0]; busy = true; hold(true);
+    var o = target(a); var cx = o.left + o.width / 2, cy = o.top + o.height / 2; var R = Math.max(o.width, o.height) * .62;
+    var spot = function (op, r) { return 'radial-gradient(ellipse ' + (r * o.width / Math.max(o.width, o.height)) + 'px ' + (r * o.height / Math.max(o.width, o.height)) + 'px at ' + cx + 'px ' + cy + 'px, rgba(0,0,0,0) 62%, rgba(0,0,0,' + op + ') 100%)'; };
+    var k = layer('background:' + spot(0, R * 1.6) + ';');
+    var steps = [.38, .62, .86];
+    nudge(o, 1.05, 1050, 'cubic-bezier(.3,0,.2,1)');
+    var t = 0; steps.forEach(function (op, i) { setTimeout(function () { k.style.background = spot(op, R * (1.6 - i * .2)); }, t += (i ? 140 : 60)); });
+    var blk = layer('background:#000;opacity:0;transition:opacity .22s ease-in;');
+    Promise.all([get(clean), wait(720)]).then(function (r) { blk.style.opacity = '1'; return wait(240).then(function () { k.remove(); return land(blk, url, r[0], n); }); })
+      .catch(function () { delete cache[clean]; location.href = url; });
+  }
+  /* 2. depth of field: a short push in while everything but the chosen object falls out of focus and darkens */
+  function focus(a, url) {
+    var n = ++seq; var clean = url.split('#')[0]; busy = true; hold(true);
+    var o = target(a); var p = 18, f = 26;
+    var W = innerWidth, H = innerHeight, x0 = o.left - p, y0 = o.top - p, x1 = o.right + p, y1 = o.bottom + p;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="' + f / 2 + '"/></filter><path fill="#fff" fill-rule="evenodd" filter="url(#b)" d="M-200 -200H' + (W + 200) + 'V' + (H + 200) + 'H-200Z M' + x0 + ' ' + y0 + 'V' + y1 + 'H' + x1 + 'V' + y0 + 'Z"/></svg>';
+    var m = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+    var k = layer('-webkit-mask:' + m + ' 0 0/100% 100% no-repeat;mask:' + m + ' 0 0/100% 100% no-repeat;background:rgba(0,0,0,0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:background .5s ease-out,backdrop-filter .5s ease-out,-webkit-backdrop-filter .5s ease-out;');
+    nudge(o, 1.07, 600, 'cubic-bezier(.4,0,.2,1)');
+    void k.offsetWidth; k.style.background = 'rgba(0,0,0,.55)'; k.style.webkitBackdropFilter = k.style.backdropFilter = 'blur(10px)';
+    var blk = layer('background:#000;opacity:0;transition:opacity .2s ease-in;');
+    Promise.all([get(clean), wait(430)]).then(function (r) { blk.style.opacity = '1'; return wait(220).then(function () { k.remove(); return land(blk, url, r[0], n); }); })
+      .catch(function () { delete cache[clean]; location.href = url; });
+  }
+  function dip(url) {
+    var n = ++seq; var clean = url.split('#')[0]; busy = true;
+    var k = document.createElement('div'); k.id = 'fx';
+    k.style.cssText = 'position:fixed;inset:0;z-index:90;background:#000;opacity:0;transition:opacity .35s ease-in;pointer-events:all';
+    document.body.appendChild(k); hold(true); void k.offsetWidth; k.style.opacity = '1';
+    Promise.all([get(clean), wait(360)]).then(function (r) {
+      if (n !== seq || !swap(r[0], url, true)) { k.remove(); hold(false); busy = false; return; }
+      k.style.transition = 'opacity .5s ease-out'; k.style.pointerEvents = 'none'; k.style.opacity = '0';
+      return wait(520).then(function () { k.remove(); hold(false); busy = false; });
+    }).catch(function () { delete cache[clean]; location.href = url; });
+  }
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
@@ -211,7 +265,8 @@
     e.preventDefault();
     if (u.pathname === location.pathname) { window.scrollTo(0, 0); return; }
     if (busy) return;
-    if (isHome() && a.closest('#case') && a.offsetParent !== null) { push(a, u.pathname + u.search + u.hash); return; }
+    /* until the new transition is settled, objects in the case lead on through a plain dip to black */
+    if (isHome() && a.closest('#case') && a.offsetParent !== null) { var fx = FX === 'dark' ? dark : FX === 'focus' ? focus : null; if (fx) fx(a, u.pathname + u.search + u.hash); else dip(u.pathname + u.search + u.hash); return; }
     go(u.pathname + u.search + u.hash, true);
   });
   window.addEventListener('popstate', function () { go(location.pathname + location.search, false); });
