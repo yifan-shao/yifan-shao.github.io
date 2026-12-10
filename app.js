@@ -233,15 +233,18 @@
   /* 2. depth of field: a short push in while everything but the chosen object falls out of focus and darkens */
   function focus(a, url) {
     var n = ++seq; var clean = url.split('#')[0]; busy = true; hold(true);
-    var o = target(a); var p = 18, f = 26;
+    var o = target(a); var p = 2, f = 5;
     var W = innerWidth, H = innerHeight, x0 = o.left - p, y0 = o.top - p, x1 = o.right + p, y1 = o.bottom + p;
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="' + f / 2 + '"/></filter><path fill="#fff" fill-rule="evenodd" filter="url(#b)" d="M-200 -200H' + (W + 200) + 'V' + (H + 200) + 'H-200Z M' + x0 + ' ' + y0 + 'V' + y1 + 'H' + x1 + 'V' + y0 + 'Z"/></svg>';
     var m = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
     var blur = function (el, px) { el.style.webkitBackdropFilter = el.style.backdropFilter = 'blur(' + px + 'px)'; };
     /* the rest of the case falls out of focus; nothing gets darker */
     var k = layer('-webkit-mask:' + m + ' 0 0/100% 100% no-repeat;mask:' + m + ' 0 0/100% 100% no-repeat;-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:backdrop-filter .4s ease-out,-webkit-backdrop-filter .4s ease-out;');
+    /* the sharp area hugs the object and grows with it as the camera moves in */
+    k.style.transformOrigin = (o.left + o.width / 2) + 'px ' + (o.top + o.height / 2) + 'px';
+    k.style.transition += ',transform 560ms cubic-bezier(.4,0,.2,1)';
     nudge(o, 1.07, 560, 'cubic-bezier(.4,0,.2,1)');
-    void k.offsetWidth; blur(k, 12);
+    void k.offsetWidth; blur(k, 12); k.style.transform = 'scale(1.07)';
     /* then the chosen object goes soft too, under a faint haze the colour of the page, and the next page comes into focus */
     var bg = getComputedStyle(document.body).backgroundColor || 'rgb(243,243,243)'; var veil = bg.replace(/^rgba?\(([^,]+,[^,]+,[^,)]+).*$/, 'rgba($1,');
     var z = layer('background:' + veil + '0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:backdrop-filter .15s ease-in,-webkit-backdrop-filter .15s ease-in,background .15s ease-in;');
