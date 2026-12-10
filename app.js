@@ -233,6 +233,8 @@
     var shell = document.getElementById('shell');
     shell.style.transition = 'none'; shell.style.transformOrigin = (cx + scrollX) + 'px ' + (cy + scrollY) + 'px';
     var T = 1100, HALF = T / 2, B = 26, Z = 1.07, Z0 = .97, VE = .3;
+    /* blur is seen roughly on a log scale, so it grows exponentially in pixels to look even to the eye */
+    var KP = 4.2, seen = function (x) { x = Math.max(0, Math.min(1, x)); return (Math.pow(2, KP * x) - 1) / (Math.pow(2, KP) - 1); };
     var tri = function (t) { return t < HALF ? t / HALF : Math.max(0, 1 - (t - HALF) / HALF); };
     var txt = null, swapped = false, t0 = performance.now(), paused = 0, pauseAt = 0;
     get(clean).then(function (r) { txt = r; }, function () { delete cache[clean]; location.href = url; });
@@ -250,12 +252,12 @@
       var k = tri(Math.min(t, T));
       if (!swapped) {
         var u = t / HALF;
-        blur(ring, B * u);                                       /* the surroundings soften from the start */
-        blur(all, B * Math.max(0, (u - .45) / .55));             /* the object follows and meets them at the middle */
+        blur(ring, B * seen(u));                                 /* the surroundings soften from the start */
+        blur(all, B * seen((u - .45) / .55));                    /* the object follows and meets them at the middle */
         shell.style.transform = ring.style.transform = 'scale(' + (1 + (Z - 1) * u) + ')';
       } else {
         var v = Math.min(1, (t - HALF) / HALF);
-        blur(all, B * (1 - v));
+        blur(all, B * seen(1 - v));
         shell.style.transform = 'scale(' + (Z0 + (1 - Z0) * v) + ')';
       }
       all.style.background = veil + (VE * Math.max(0, (k - .5) / .5)).toFixed(3) + ')';
