@@ -31,6 +31,7 @@
     hold(true); root.classList.remove('intro');
     var img = box.querySelector('img'); var loaded = function () { return left <= 0 && (!img || (img.complete && img.naturalWidth > 0)) && document.readyState === 'complete'; };
     var t0 = performance.now(); var rounds = 0, gone = false;
+    var noClick = function (e) { if (e.target.closest && e.target.closest('#case')) { e.preventDefault(); e.stopPropagation(); } };
     var tubes = function () {
       if (gone) return; gone = true; lay();
       try { vid.pause(); } catch (e) {} stage.style.display = 'none';
@@ -49,6 +50,14 @@
     /* the case is lit: hand over to the real page inside the frame, then the screens come on in turn and the projections last, slowly */
     var screens = function () {
       lm.remove();
+      /* every light is on: the page may scroll from here. The dark round the case is pinned to the page so it scrolls with it,
+         and the objects in the case wait to be clicked until the opening is over */
+      clearInterval(follow); window.removeEventListener('resize', lay);
+      var r = box.getBoundingClientRect(), m = r.width / (land ? 53.64 : 23.22) * .78;
+      dark.style.position = 'absolute'; dark.style.zIndex = '200'; dark.style.pointerEvents = 'none';
+      dark.style.left = (r.left + scrollX + m) + 'px'; dark.style.top = (r.top + scrollY + m) + 'px';
+      document.body.appendChild(dark); wrap.style.pointerEvents = 'none';
+      window.addEventListener('click', noClick, true); hold(false);
       root.classList.add('io-tvon'); root.classList.remove('io-tv');
       setTimeout(function () { root.classList.add('io-scron'); root.classList.remove('io-scr'); }, 380);
       setTimeout(function () {
@@ -62,7 +71,7 @@
       }, 850);
     };
     var finish = function () {
-      wrap.remove(); lm.remove(); hold(false); window.removeEventListener('resize', lay); clearInterval(follow);
+      wrap.remove(); dark.remove(); lm.remove(); hold(false); window.removeEventListener('resize', lay); clearInterval(follow); window.removeEventListener('click', noClick, true);
       root.classList.remove('io-fade', 'io-tvon', 'io-scron', 'io-tv', 'io-scr', 'io-pj', 'io-beam');
     };
     /* the clip is two passes of light, one over the left and top, one over the right and bottom; once everything has arrived the tubes come on as soon as the pass under way ends */
