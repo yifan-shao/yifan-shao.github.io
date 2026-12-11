@@ -6,8 +6,8 @@
 <title>Research · Yifan Shao</title>
 <meta name="description" content="Yifan Shao: human-robot interaction researcher at Kyoto University, formerly a theatre director.">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=1796918218">
-<link rel="stylesheet" href="home.css?v=1796918218">
+<link rel="stylesheet" href="site.css?v=1796963678">
+<link rel="stylesheet" href="home.css?v=1796963678">
 
 </head>
 <body data-page="research">
@@ -19,14 +19,10 @@
 </header>
 <main id="view" data-page="research" data-sec="research">
 <div class="page">
+<div class="fr top-film"><div class="fr-in pic" style="--ar:16/9"><video src="assets/research.mp4" poster="assets/research-poster.jpg" controls playsinline preload="metadata" aria-label="Video of the study"></video></div></div>
 <div class="lead">
-<p class="kicker">Research &middot; Human-Robot Interaction Lab, Kyoto University &middot; 2025&ndash;present &middot; Supervisor: Prof. Takayuki Kanda</p>
-<h1>Somatic Approaches to Expressive Motion Authoring for Humanoids</h1>
-<p class="intro">A robot raising its arm in greeting can look warm, hesitant or indifferent, depending on how the movement is performed. Where does that difference come from, and can the bodily training that actors use help people design it?</p>
-</div>
-<div class="paper">
-<p class="kicker">Full paper &middot; HRI &rsquo;27, Santa Clara, CA, USA &middot; 8&ndash;12 March 2027</p>
-<h2>Somatic Training Drives Expressivity: A Framework for Humanoid Motion Design</h2>
+<p class="kicker">HRI &rsquo;27 Full Paper &middot; 8&ndash;12 March 2027 &middot; Santa Clara, CA, USA</p>
+<h1>Somatic Training Drives Expressivity: A Framework for Humanoid Motion Design</h1>
 <p class="meta"><strong>Yi Fan Shao</strong>, Stela Hanbyeol Seo, Jani Even, Takayuki Kanda</p>
 <p class="links"><a href="assets/shao-hri27-somatic-training.pdf" download>PDF</a><a href="https://doi.org/10.1145/3833868.3874462">DOI</a><a href="#cite">Cite</a></p>
 <p class="small">Author&rsquo;s version, to appear in the Proceedings of HRI &rsquo;27. Licensed under CC BY 4.0.</p>
@@ -36,63 +32,25 @@
 <div class="prose"><p>We introduce a framework for humanoid motion design that brings an actor-training tradition from the performing arts into human&ndash;robot interaction (HRI). Our proposed framework combines MirrorAct, a demonstration-based robot motion authoring tool, with a structured somatic training program derived from Lecoq pedagogy, an influential actor-training tradition that cultivates expressive movement. The system maps a designer&rsquo;s body movements and facial expressions onto a humanoid robot in real time for motion recording, editing, and deployment. The training builds on the theatrical view that expressive movement arises from an inner driving force. Accordingly, it consists of three stages: Finding the Limits, Becoming Nature, and Push and Pull. We evaluate the framework through a between-subjects pretest&ndash;posttest study with 32 participants, comparing structured somatic training with real-time mirroring to a no-training control condition. Participants in the training group reported greater gains in creative self-efficacy for motion design than those in the control group. Their designed motions showed greater gains in expressiveness as rated by 16 independent raters. This work extends HRI by positioning somatic training as a promising new basis for expressive robot motion design.</p></div>
 </div>
 <div class="sec">
-<h2>Video</h2>
-<div class="fr"><div class="fr-in pic" style="--ar:16/9"><video src="assets/research.mp4" poster="assets/research-poster.jpg" controls playsinline preload="none" aria-label="Video presentation of the study"></video></div></div>
-</div>
-<div class="sec">
-<h2>The inner driving force</h2>
-<div class="split">
-<div class="prose">
-<p>Actor-training traditions hold that expressive movement comes from an underlying dynamic, a force inside the body that gives visible movement its form and quality. Lecoq called it the <em>moteur</em>; we call it the inner driving force, and treat it as its own dimension of expressive robot motion.</p>
-<p>Demonstration-based authoring is a natural route for carrying that force into a robot, because the movement starts in the designer&rsquo;s own body. But human and robot bodies differ, and the transfer reshapes the movement. The question is not only how to move motion from one body to another, but how to help designers shape how the force comes through in a different body.</p>
-</div>
-<figure class="fig"><img src="assets/paper-fig1.jpg" alt="A designer raises an arm and the humanoid robot facing her mirrors the gesture" loading="lazy"><figcaption>Authoring humanoid motion through the designer&rsquo;s own body.</figcaption></figure>
-</div>
-</div>
-<div class="sec">
-<h2>MirrorAct: the robot as a mirror</h2>
-<p class="small" style="max-width:680px">Dancers and actors refine movement in a rehearsal mirror. MirrorAct makes the robot that mirror: it captures the designer&rsquo;s whole-body movement and facial expression and re-expresses them on Robovie, a 1.2-metre social humanoid, in real time. Recordings can then be replayed on a virtual robot, cut into clips and played back on the physical robot before export.</p>
-<figure class="fig wide"><img src="assets/paper-fig2.jpg" alt="Two panels: a designer moving in front of the robot, and the timeline editor with a virtual robot" loading="lazy"><figcaption>Two-phase workflow: (a) real-time mirroring of body and face; (b) replaying recordings and extracting motion clips.</figcaption></figure>
+<h2>Systems</h2>
 <div class="grid">
 <div class="card"><div class="fr sm"><div class="fr-in" style="--ar:4/3"><video src="assets/p-rehearsal.mp4" autoplay muted loop playsinline preload="metadata" aria-label="RoboRehearsal: the robot simulator and its motion timeline"></video></div></div><div class="t"><h3>RoboRehearsal</h3><p class="meta">Robot simulator and motion editing &middot; 2026</p><p class="small">A robot simulator with integrated motion editing tools.</p></div></div>
 <div class="card"><div class="fr sm"><div class="fr-in" style="--ar:4/3"><video src="assets/p-mirrorbot.mp4" autoplay muted loop playsinline preload="metadata" aria-label="MirrorBot: a person moves and the humanoid follows"></video></div></div><div class="t"><h3>MirrorBot</h3><p class="meta">Real-time motion mirroring &middot; 2025</p><p class="small">The robot mirrors a person&rsquo;s movement in real time.</p></div></div>
 <div class="card"><div class="fr sm"><div class="fr-in" style="--ar:4/3"><img src="assets/mien.jpg" alt="Mien: a camera view of a face beside the rendered robot face" loading="lazy"></div></div><div class="t"><h3>Mien</h3><p class="meta">Facial expression renderer &middot; 2025</p><p class="small">A real-time 2D facial expression renderer for the robot&rsquo;s face.</p></div></div>
 </div>
 </div>
-<div class="sec">
-<h2>Structured somatic training</h2>
-<p class="small" style="max-width:680px">Adapted from Jacques Lecoq&rsquo;s pedagogy through several rounds of pilot sessions. Designers follow a printed manual on their own in front of MirrorAct, with mirroring on throughout. About 30 minutes in all.</p>
-<div class="stages">
-<div><h3>1 &middot; Finding the Limits</h3><p class="meta">8 min</p><p class="small">Vary movement to find where the robot can no longer follow, and adjust amplitude and tempo until the motion reads clearly on its body.</p></div>
-<div><h3>2 &middot; Becoming Nature</h3><p class="meta">8 min</p><p class="small">Take on the dynamics of water, earth and fire. Not their look, but how each force feels, letting it shape the movement.</p></div>
-<div><h3>3 &middot; Push and Pull</h3><p class="meta">8 min</p><p class="small">Pushing, pulling, pushing oneself, pulling oneself: exploring how force and resistance inside the body create tension and expressive quality.</p></div>
-</div>
-<figure class="fig wide"><img src="assets/paper-fig3.jpg" alt="Illustrations of the exercises in the three training stages" loading="lazy"><figcaption>The three stages. Illustrated movements are examples, not prescribed poses.</figcaption></figure>
-</div>
-<div class="sec">
-<h2>Study and results</h2>
-<div class="prose">
-<p>32 designers with no background in dance, theatre or robot motion design took part in a between-subjects pretest&ndash;posttest study. Each designed motions for three scenarios (welcoming a visitor, disappointment after being ignored, panic after a fright) before and after a 30-minute block: structured somatic training for half of them, a break for the other half. 16 independent raters, blind to group and phase, scored all 192 motions on the physical robot.</p>
-<p><strong>Expressiveness.</strong> Ratings for the training group rose by 0.99 points on a 7-point scale, against 0.10 for the control group (F(1, 30) = 30.82, p &lt; .001).</p>
-<p><strong>Creative self-efficacy.</strong> The training group gained 0.71 points, the control group 0.06 (t(29.95) = 3.35, p = .002, Hedges&rsquo; g = 1.16).</p>
-<p>In interviews, designers who trained described a shift from the visible form of movement towards what drives it: force, softness, stillness, &ldquo;what was making me move&rdquo;.</p>
-</div>
-<figure class="fig wide"><img src="assets/paper-fig5.png" alt="Three charts: expressiveness before and after, gain by task, and creative self-efficacy before and after, for the control and training groups" loading="lazy"><figcaption>Results, 16 designers per group. Error bars show 95% confidence intervals.</figcaption></figure>
-<figure class="fig"><img src="assets/paper-fig4.jpg" alt="Keyframes of the robot performing a panic motion, before and after training" loading="lazy"><figcaption>Panic task, one designer, before (top) and after (bottom) training: repetitive, symmetrical arm waving gives way to an initial recoil, a backward retreat and asymmetrical arms.</figcaption></figure>
-</div>
 <div class="sec" id="cite">
 <h2>Cite</h2>
 <p class="cite">Yi Fan Shao, Stela Hanbyeol Seo, Jani Even, and Takayuki Kanda. 2027. Somatic Training Drives Expressivity: A Framework for Humanoid Motion Design. In <em>Proceedings of the 2027 ACM/IEEE International Conference on Human-Robot Interaction (HRI &rsquo;27), March 8&ndash;12, 2027, Santa Clara, CA, USA.</em> ACM, New York, NY, USA, 10 pages. https://doi.org/10.1145/3833868.3874462</p>
-<a class="more" href="systems.html">All systems and prototypes &rarr;</a>
 </div>
 </div>
 </main>
 <footer><span>Yifan Shao &middot; Kyoto and Osaka</span><a href="mailto:shaoyiifan@gmail.com">shaoyiifan@gmail.com</a></footer>
 </div>
 <script>window.INTRO={"l": 10, "p": 4}</script>
-<script src="music.js?v=1796918218"></script>
-<script src="dc.js?v=1796918218"></script>
-<script src="home.js?v=1796918218"></script>
-<script src="app.js?v=1796918218"></script>
+<script src="music.js?v=1796963678"></script>
+<script src="dc.js?v=1796963678"></script>
+<script src="home.js?v=1796963678"></script>
+<script src="app.js?v=1796963678"></script>
 </body>
 </html>
