@@ -18,7 +18,7 @@
       var idle = frag.querySelector(narrow && narrow.matches ? '.case-l' : '.case-p');
       if (idle && narrow) {
         var lazy = [];
-        Array.prototype.forEach.call(idle.querySelectorAll('img[src],video[poster]'), function (e) { var a = e.tagName === 'IMG' ? 'src' : 'poster'; var v = e.getAttribute(a); if (v.indexOf('{{') >= 0) return; e.setAttribute('data-lz-' + a, v); e.removeAttribute(a); lazy.push(e); });
+        Array.prototype.forEach.call(idle.querySelectorAll('img[src],video[poster],video[src]'), function (e) { (e.tagName === 'IMG' ? ['src'] : ['src', 'poster']).forEach(function (a) { var v = e.getAttribute(a); if (!v || v.indexOf('{{') >= 0) return; e.setAttribute('data-lz-' + a, v); e.removeAttribute(a); }); lazy.push(e); });
         var wake_ = function () { lazy.forEach(function (e) { ['src', 'poster'].forEach(function (a) { var v = e.getAttribute('data-lz-' + a); if (v) { e.setAttribute(a, v); e.removeAttribute('data-lz-' + a); } }); }); lazy = []; if (narrow.removeEventListener) narrow.removeEventListener('change', wake_); };
         if (narrow.addEventListener) narrow.addEventListener('change', wake_);
       }
