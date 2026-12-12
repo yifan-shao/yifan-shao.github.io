@@ -1,14 +1,14 @@
 /* One record player for the whole site. The audio lives here, so it keeps playing while the pages change. */
 (function () {
   var T = [
-['assets/39529ec92bc3.mp4', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
-['assets/59b077730667.mp4', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
-['assets/ecdd06b0df9e.mp4', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
-['assets/2326cbf8801f.mp4', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
-['assets/09f35580a132.mp4', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg'],
-['assets/dc3f4913ca2b.mp4', 10, 'Sensitive', 'Mr Twin Sister', 'assets/035b88f03d33.jpg'],
-['assets/b10d8a5f5be2.mp4', 8, 'Africa', 'D\'Angelo', 'assets/127c4f628758.jpg'],
-['assets/a93e69f21631.mp4', 7, 'Futura Free', 'Frank Ocean', 'assets/175a9b288fef.jpg']
+['assets/39529ec92bc3.mp4?v=c52952b8', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg?v=d2b339e5'],
+['assets/59b077730667.mp4?v=bedc4c76', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg?v=d2b339e5'],
+['assets/ecdd06b0df9e.mp4?v=d7f263b2', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg?v=d2b339e5'],
+['assets/2326cbf8801f.mp4?v=35b51eaa', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg?v=d2b339e5'],
+['assets/09f35580a132.mp4?v=02ba2b8b', 15, 'Endless', 'Frank Ocean', 'assets/c894c5b82026.jpg?v=d2b339e5'],
+['assets/dc3f4913ca2b.mp4?v=1a355b1e', 10, 'Sensitive', 'Mr Twin Sister', 'assets/035b88f03d33.jpg?v=dcb106e2'],
+['assets/b10d8a5f5be2.mp4?v=812fb564', 8, 'Africa', 'D\'Angelo', 'assets/127c4f628758.jpg?v=36ceaf27'],
+['assets/a93e69f21631.mp4?v=2bd49bd9', 7, 'Futura Free', 'Frank Ocean', 'assets/175a9b288fef.jpg?v=5e93b9ed']
 ];
   var subs = [];
   var M = window.Music = { tracks: T, cur: null, playing: false, audio: null };

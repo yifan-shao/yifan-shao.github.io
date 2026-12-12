@@ -124,7 +124,7 @@ ledGlow: s.playing === true ? '0 0 4px 1px rgba(57,217,138,.8)' : 'none',
 pressed: s.playing === true ? 'true' : 'false',
 artShow: s.art === true ? 'flex' : 'none',
 refArt: RK('a1', true), refArtp: RK('a2', true), refArtView: RK('a3', false), refArtX: RK('a4', false),
-cover: s.cover ?? 'assets/c894c5b82026.jpg',
+cover: s.cover ?? 'assets/c894c5b82026.jpg?v=d2b339e5',
 refV: R('va', 'intro'), refV2: R('vb', 'full'), refA: R('aa', 'loop'),
 refVp: R('vap', 'intro'), refV2p: R('vbp', 'full'), refAp: R('aap', 'loop'),
 refLbl: RL('l1'), refLblp: RL('l2'), refT: RT('t1'), refTp: RT('t2')

@@ -4,8 +4,8 @@
 .frame{transition:transform .3s cubic-bezier(.2,.7,.2,1),filter .3s}
 .frame:hover{transform:translateY(-1.2%) scale(1.015);filter:brightness(1.1);z-index:2}
 .frame:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.tint-l{-webkit-mask-image:url(assets/90f9f4e3c5d8.png);mask-image:url(assets/90f9f4e3c5d8.png);-webkit-mask-size:100% 100%;mask-size:100% 100%}
-.tint-p{-webkit-mask-image:url(assets/74d8ec313005.png);mask-image:url(assets/74d8ec313005.png);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.tint-l{-webkit-mask-image:url(assets/90f9f4e3c5d8.png?v=8f83e199);mask-image:url(assets/90f9f4e3c5d8.png?v=8f83e199);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.tint-p{-webkit-mask-image:url(assets/74d8ec313005.png?v=058b89ac);mask-image:url(assets/74d8ec313005.png?v=058b89ac);-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .plate{font-size:clamp(7px,.8vw,11px)}
 @media(max-width:760px){.plate{font-size:clamp(7px,2.3vw,11px)}}
 .proj{position:absolute;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect;animation:flick 1.9s infinite,shim .11s steps(2,jump-none) infinite}
@@ -18,7 +18,7 @@
 @media(prefers-reduced-motion:reduce){.proj,.proj::after{animation:none}}
 .under{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 .hit{display:block}.hit:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.tvclip{-webkit-mask-image:url(assets/a9292f9ffd50.png);mask-image:url(assets/a9292f9ffd50.png);-webkit-mask-size:1320px 571.41px;mask-size:1320px 571.41px;-webkit-mask-position:-90.9px -106.9px;mask-position:-90.9px -106.9px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.tvclip{-webkit-mask-image:url(assets/a9292f9ffd50.png?v=6cb893ab);mask-image:url(assets/a9292f9ffd50.png?v=6cb893ab);-webkit-mask-size:1320px 571.41px;mask-size:1320px 571.41px;-webkit-mask-position:-90.9px -106.9px;mask-position:-90.9px -106.9px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .under{mix-blend-mode:multiply;animation:shim .11s steps(2,jump-none) infinite}
 .beam{filter:blur(3px);animation:shim .11s steps(2,jump-none) infinite}
 .spin{background:conic-gradient(from 0deg,rgba(0,0,0,.5) 0 22%,transparent 22% 50%,rgba(255,255,255,.55) 50% 58%,transparent 58%);-webkit-mask-image:radial-gradient(circle,transparent 0 22%,#000 24% 100%);mask-image:radial-gradient(circle,transparent 0 22%,#000 24% 100%);animation:spin 1.8s linear infinite}
@@ -39,7 +39,7 @@
 .pho:hover .pho-in,.pho:focus-visible .pho-in{animation:swing 1.6s ease-in-out}
 @keyframes swing{0%,100%{rotate:0deg}18%{rotate:5.5deg}40%{rotate:-4deg}60%{rotate:2.4deg}78%{rotate:-1.2deg}90%{rotate:.5deg}}
 @media(prefers-reduced-motion:reduce){.scr:hover .scr-in,.pho:hover .pho-in{animation:none}}
-.tvclip-p{-webkit-mask-image:url(assets/54ab68ad6fd5.png);mask-image:url(assets/54ab68ad6fd5.png);-webkit-mask-size:460px 1062.64px;mask-size:460px 1062.64px;-webkit-mask-position:-69.55px -74.56px;mask-position:-69.55px -74.56px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.tvclip-p{-webkit-mask-image:url(assets/54ab68ad6fd5.png?v=60565b93);mask-image:url(assets/54ab68ad6fd5.png?v=60565b93);-webkit-mask-size:460px 1062.64px;mask-size:460px 1062.64px;-webkit-mask-position:-69.55px -74.56px;mask-position:-69.55px -74.56px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .ptip{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 12px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;color:#fff;text-shadow:0 0 5px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.55),0 0 20px rgba(0,0,0,.38);opacity:0;filter:blur(1.6px);transition:opacity .5s,filter .5s;pointer-events:none}
 .ptip > span{animation:flick 1.9s infinite}
 .proj:hover + .ptip,.proj:focus-visible + .ptip,.phit:hover + .ptip,.phit:focus-visible + .ptip{opacity:.86;filter:blur(.55px)}
