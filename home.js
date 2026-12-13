@@ -6,6 +6,7 @@ var FELTS = [['#fffefb', 30], ['#F2FBFF', 20], ['#D7DDDB', 9], ['#212121', 5], [
 var tot = 0; FELTS.forEach(function (f) { tot += f[1]; });
 var roll = Math.random() * tot; var pick = FELTS[0][0];
 for (var i = 0; i < FELTS.length; i++) { roll -= FELTS[i][1]; if (roll < 0) { pick = FELTS[i][0]; break; } }
+try { var kept = sessionStorage.getItem('felt'); if (kept && FELTS.some(function (f) { return f[0] === kept; })) pick = kept; else sessionStorage.setItem('felt', pick); } catch (e) {}
 this._pickFelt = pick;
 /* MUSIC: put the track's address here once the file is supplied */
 /* each entry: address, chance. One is drawn per visit; when it ends another is drawn */
