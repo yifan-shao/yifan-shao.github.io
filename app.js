@@ -120,6 +120,8 @@
     if (push) history.pushState({}, '', url);
     window.scrollTo(0, 0);
     enter();
+    /* pages change without a full load, so tell the visit counter about each one (it counts the first load itself) */
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: location.pathname + location.search }); } catch (e) {}
     return true;
   }
   function go(url, push) {
