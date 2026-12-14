@@ -303,6 +303,23 @@
     };
     requestAnimationFrame(frame);
   }
+  /* Phones in power-saving mode refuse to start videos on their own. If the Polaroid (which should always be playing) is still paused when
+     the visitor first touches the page, start the looping, silent videos in the case once. Videos that are already playing, the television
+     (which runs its own sequence) and any video with controls are left alone. */
+  function nudgeVideos() {
+    if (!isHome()) return false;
+    var box = null; Array.prototype.forEach.call(document.querySelectorAll('.case-l,.case-p'), function (c) { if (c.offsetParent !== null) box = c; });
+    if (!box || document.getElementById('intro')) return false;
+    var pol = box.querySelector('.polv video'); if (!pol || !pol.paused) return true;
+    Array.prototype.forEach.call(box.querySelectorAll('video'), function (v) {
+      if (!v.loop || !v.muted || v.controls || !v.paused || !(v.currentSrc || v.getAttribute('src'))) return;
+      if (v.closest('.tv-in')) return;   /* the television runs its own sequence */
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+    return true;
+  }
+  var nudgeOnce = function () { if (nudgeVideos()) { document.removeEventListener('touchend', nudgeOnce, true); document.removeEventListener('click', nudgeOnce, true); } };
+  document.addEventListener('touchend', nudgeOnce, true); document.addEventListener('click', nudgeOnce, true);
   function dip(url) {
     var n = ++seq; var clean = url.split('#')[0]; busy = true;
     var k = document.createElement('div'); k.id = 'fx';
