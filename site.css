@@ -156,10 +156,13 @@ video:not([controls])::-webkit-media-controls-overlay-play-button{display:none!i
 .proj-page .prose{max-width:680px}
 .pl{display:block;width:100%;height:auto}
 .plv video,.plv iframe{display:block;width:100%;aspect-ratio:16/9;background:#000;border:0}
-.gal{display:grid;gap:6px}
+.gal{display:grid;gap:0}
 .gal.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gal.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gal img{display:block;width:100%;aspect-ratio:var(--ar,3/2);object-fit:cover}
 @media(max-width:760px){.gal.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .watch{text-align:center;margin:8px 0}
 .watch a{display:inline-block;padding:10px 22px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+
+/* pictures that follow one another sit flush, with no gap between them */
+.proj-page .pl+.pl,.proj-page .pl+.gal,.proj-page .gal+.pl,.proj-page .gal+.gal{margin-top:-44px}
