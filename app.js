@@ -91,7 +91,7 @@
   }
   function enter() {
     var v = document.getElementById('view'); var page = v.getAttribute('data-page') || '';
-    document.body.setAttribute('data-page', page);
+    document.body.setAttribute('data-page', page); document.body.setAttribute('data-sec', v.getAttribute('data-sec') || '');
     Array.prototype.forEach.call(document.querySelectorAll('header nav a'), function (a) {
       var on = a.getAttribute('data-sec') === (v.getAttribute('data-sec') || ''); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });

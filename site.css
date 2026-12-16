@@ -166,3 +166,16 @@ video:not([controls])::-webkit-media-controls-overlay-play-button{display:none!i
 
 /* pictures that follow one another sit flush, with no gap between them */
 .proj-page .pl+.pl,.proj-page .pl+.gal,.proj-page .gal+.pl,.proj-page .gal+.gal{margin-top:-44px}
+
+/* theatre pages: black ground */
+body{transition:background-color .5s ease,color .5s ease}
+body[data-sec="theatre"]{background:#0b0b0b;color:#e8e8e8}
+body[data-sec="theatre"] a{color:#e8e8e8}
+body[data-sec="theatre"] a:hover{color:#a9a9a9}
+body[data-sec="theatre"] #shell>header nav a[aria-current]{box-shadow:inset 0 -2px 0 #e8e8e8}
+body[data-sec="theatre"] .kicker,body[data-sec="theatre"] .meta,body[data-sec="theatre"] .facts dt,body[data-sec="theatre"] .row .y,body[data-sec="theatre"] #shell>footer,body[data-sec="theatre"] .fig figcaption{color:#9d9d9d}
+body[data-sec="theatre"] .row{border-bottom-color:rgba(255,255,255,.16)}
+body[data-sec="theatre"] .note,body[data-sec="theatre"] .paper,body[data-sec="theatre"] .cite{background:#1a1a1a}
+body[data-sec="theatre"] .watch a{background:#e8e8e8;color:#0b0b0b}
+body[data-sec="theatre"] a.card:focus-visible,body[data-sec="theatre"] .tt:focus-visible{outline-color:#e8e8e8}
+body[data-sec="theatre"] .pj::before{opacity:.28}
